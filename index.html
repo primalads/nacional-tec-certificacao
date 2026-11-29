@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Certificação Técnica por Competência | Nacional Tec</title>
+<meta name="description" content="Formalize sua experiência em uma certificação técnica por competência: pré-avaliação gratuita, processo 100% online e orientação especializada.">
+<link rel="canonical" href="https://site.colegiotecniconacional.com.br/">
+
+<meta name="theme-color" content="#0f3f2d">
+<meta name="robots" content="index, follow">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Nacional Tec">
+<meta property="og:url" content="https://site.colegiotecniconacional.com.br/">
+<meta property="og:title" content="Certificação Técnica por Competência | Nacional Tec">
+<meta property="og:description" content="Formalize sua experiência em uma certificação técnica por competência: pré-avaliação gratuita, processo 100% online e orientação especializada.">
+<meta property="og:image" content="https://site.colegiotecniconacional.com.br/assets/og-nacional-tec.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sua experiência já vale um diploma técnico — Nacional Tec">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Certificação Técnica por Competência | Nacional Tec">
+<meta name="twitter:description" content="Formalize sua experiência em uma certificação técnica por competência: pré-avaliação gratuita, processo 100% online e orientação especializada.">
+<meta name="twitter:image" content="https://site.colegiotecniconacional.com.br/assets/og-nacional-tec.jpg">
+<meta name="twitter:image:alt" content="Sua experiência já vale um diploma técnico — Nacional Tec">
+
+<link rel="icon" href="favicon.png" type="image/png" sizes="128x128">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preload" href="hero-eletrotecnica.webp" as="image" type="image/webp" fetchpriority="high">
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2188940728384368');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2188940728384368&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+<!-- Evento Lead: disparado no mesmo ponto em que antes rodava a conversão do Google,
+     ou seja, quando o formulário é enviado e o lead é confirmado na planilha. -->
+<script>
+  function lead_report_conversion(url) {
+    var callback = function () { if (typeof(url) !== 'undefined') window.location = url; };
+    if (typeof window.fbq === 'function') {
+      window.fbq('track', 'Lead', { currency: 'BRL', value: 1.0 }, { eventCallback: callback });
+    } else if (typeof(url) !== 'undefined') {
+      window.location = url;
+    }
+    return false;
+  }
+</script>
+
+<style>
+/* ============================================================
+   Nacional Tec — single page
+   Base mobile-first. Sem framework, sem dependências externas.
+   ============================================================ */
+:root{
+  --ink:#16241e;
+  --muted:#4d5a53;
+  --paper:#f4f6f1;
+  --card:#ffffff;
+  --green:#1b6647;
+  --deep:#0f3f2d;
+  --deep-2:#123a2b;
+  --lime:#c9ed77;
+  --line:#dbe3d8;
+  --radius:14px;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  color-scheme:light;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:1.0625rem;
+  line-height:1.55;
+  text-wrap:pretty;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+p{margin:0 0 1em}
+h1,h2,h3,h4{margin:0;line-height:1.02;letter-spacing:-.035em;text-wrap:balance;font-weight:800}
+ul,ol{margin:0;padding:0;list-style:none}
+
+.wrap{width:min(1180px,100% - 2.25rem);margin-inline:auto}
+@media (min-width:760px){ .wrap{width:min(1180px,100% - 4rem)} }
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Foco visível (AA) */
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:4px}
+.on-dark :focus-visible,.btn--lime:focus-visible{outline-color:var(--lime)}
+
+.skip{
+  position:absolute;left:.75rem;top:-100px;z-index:200;
+  background:var(--ink);color:#fff;padding:.85rem 1.1rem;border-radius:10px;
+  font-weight:700;font-size:.9rem;text-decoration:none;transition:top .18s ease;
+}
+.skip:focus{top:.75rem}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(244,246,241,.94);
+  backdrop-filter:saturate(140%) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.site-header__inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px;padding:.6rem 0}
+.brand{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;flex:0 0 auto;min-width:0}
+.brand img{width:30px;height:30px;object-fit:contain;flex:0 0 auto}
+.brand__name{display:block;font-size:1rem;font-weight:800;letter-spacing:-.035em;line-height:1.1;color:var(--ink)}
+.brand__sub{display:block;font-family:var(--mono);font-size:.52rem;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-top:.18rem;line-height:1.2}
+@media (min-width:760px){
+  .brand{gap:.7rem}
+  .brand img{width:40px;height:40px}
+  .brand__name{font-size:1.15rem}
+  .brand__sub{font-size:.58rem}
+}
+.header-cta{
+  display:inline-flex;align-items:center;gap:.45rem;
+  font-size:.82rem;font-weight:700;text-decoration:none;color:var(--ink);
+  border-bottom:2px solid var(--lime);padding-bottom:2px;white-space:nowrap;
+}
+.header-cta span{color:var(--green)}
+@media (min-width:760px){
+  .site-header__inner{min-height:84px}
+  .header-cta{font-size:.92rem}
+}
+
+/* ---------- Tipografia de seção ---------- */
+.eyebrow{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--green);
+  margin:0 0 1.1rem;
+  font-weight:600;
+}
+.eyebrow--lime{color:var(--lime)}
+.h2{font-size:clamp(2rem,7.6vw,3.6rem);letter-spacing:-.045em}
+.lead{color:var(--muted);font-size:1.03rem;max-width:56ch}
+.lead--dark{color:#c6d7cb}
+
+/* ---------- Hero ---------- */
+.hero{padding:2.5rem 0 3.25rem}
+.hero__grid{display:grid;gap:2.5rem}
+.hero h1{
+  font-size:clamp(2.7rem,12vw,5.4rem);
+  line-height:.95;
+  letter-spacing:-.05em;
+  margin:0 0 1.35rem;
+}
+.hero h1 em{font-style:normal;color:var(--green);display:inline-block}
+.hero__lead{color:var(--muted);font-size:1.08rem;max-width:46ch;margin:0 0 1.9rem}
+.hero__actions{display:flex;flex-direction:column;gap:.8rem;align-items:stretch}
+.hero__note{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;
+  color:var(--muted);margin:1.4rem 0 0;text-transform:uppercase;
+}
+.hero__media{position:relative;margin-top:.5rem}
+.hero__frame{position:relative;border-radius:2px;overflow:hidden;background:#e6ebe2}
+.hero__frame img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.hero__frame{position:relative;z-index:1}
+.hero__plate{
+  position:absolute;left:-.6rem;top:-.6rem;width:72%;height:50%;
+  background:var(--lime);z-index:0;
+}
+.hero__caption{
+  display:flex;justify-content:space-between;gap:1rem;
+  border-top:1px solid var(--line);margin-top:.9rem;padding-top:.7rem;
+  font-family:var(--mono);font-size:.68rem;line-height:1.5;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;
+}
+@media (min-width:900px){
+  .hero{padding:4.5rem 0 5rem}
+  .hero__grid{grid-template-columns:1.12fr .88fr;gap:4.5rem;align-items:center}
+  .hero__actions{flex-direction:row;align-items:center;gap:1.5rem}
+  .hero__media{align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+  .hero__frame img{aspect-ratio:4/5}
+}
+
+/* ---------- Botões ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.6rem;
+  min-height:56px;padding:.95rem 1.5rem;
+  border-radius:999px;border:1px solid transparent;
+  font:inherit;font-size:.98rem;font-weight:750;letter-spacing:-.01em;
+  text-decoration:none;cursor:pointer;
+  transition:background-color .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease;
+  text-align:center;
+}
+.btn--primary{background:var(--green);color:#fff;box-shadow:0 1px 0 rgba(15,63,45,.25),0 10px 24px -14px rgba(15,63,45,.75)}
+.btn--primary:hover{background:var(--deep);transform:translateY(-1px)}
+.btn--lime{background:var(--lime);color:#10241a;box-shadow:0 10px 26px -16px rgba(0,0,0,.8)}
+.btn--lime:hover{background:#d6f596;transform:translateY(-1px)}
+.btn--ghost{background:transparent;color:var(--ink);border-color:var(--ink);min-height:52px}
+.btn--ghost:hover{background:var(--ink);color:#fff}
+.btn__arrow{transition:transform .18s ease}
+.btn:hover .btn__arrow{transform:translateX(3px)}
+.btn[disabled]{opacity:.6;cursor:progress;transform:none}
+.link-quiet{
+  display:inline-flex;align-items:center;gap:.45rem;
+  font-weight:700;font-size:.95rem;text-decoration:none;
+  border-bottom:1px solid currentColor;padding-bottom:2px;
+}
+.link-quiet:hover{color:var(--green)}
+
+/* ---------- Faixa de números ---------- */
+.stats{background:var(--lime);border-block:1px solid #b9e063}
+.stats__grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+  padding:.35rem 0;
+}
+.stat{padding:1.15rem .2rem;border-top:1px solid rgba(16,36,26,.16)}
+.stat:nth-child(-n+2){border-top:0}
+.stat:nth-child(odd){padding-right:1rem}
+.stat__num{
+  display:block;font-family:var(--mono);font-weight:600;
+  font-size:1.9rem;letter-spacing:-.05em;line-height:1;color:#10241a;
+}
+.stat__label{display:block;margin-top:.45rem;font-size:.8rem;line-height:1.3;color:#244033;max-width:13ch}
+@media (min-width:760px){
+  .stats__grid{grid-template-columns:repeat(4,1fr)}
+  .stat{border-top:0;border-left:1px solid rgba(16,36,26,.16);padding:1.6rem 1.4rem}
+  .stat:first-child{border-left:0;padding-left:0}
+  .stat__num{font-size:2.4rem}
+  .stat__label{font-size:.86rem;max-width:16ch}
+}
+
+/* ---------- Seções ---------- */
+.section{padding:3.5rem 0}
+@media (min-width:760px){ .section{padding:5.5rem 0} }
+.section--tight{padding-block:2.75rem}
+.section-head{max-width:44rem}
+.section-head .lead{margin-top:1.1rem}
+
+/* ---------- Pré-avaliação ---------- */
+.qualify{background:#eef2ea;border-block:1px solid var(--line);scroll-margin-top:80px}
+.qualify__grid{display:grid;gap:2.25rem}
+.qualify h2{font-size:clamp(1.85rem,6.6vw,3rem);letter-spacing:-.04em;margin-bottom:1rem}
+.check-list{margin-top:1.6rem;border-top:1px solid #cfdac9}
+.check-list li{display:grid;grid-template-columns:1.5rem 1fr;gap:.6rem;padding:.9rem 0;border-bottom:1px solid #cfdac9;color:var(--muted);font-size:.95rem}
+.check-list svg{width:18px;height:18px;margin-top:.2rem;color:var(--green)}
+.check-list strong{color:var(--ink);font-weight:700}
+
+.form-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.35rem 1.15rem 1.25rem;
+  box-shadow:0 24px 50px -34px rgba(15,63,45,.55);
+}
+@media (min-width:520px){ .form-card{padding:1.8rem 1.7rem 1.6rem} }
+.form-card__title{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--green);margin:0 0 .45rem;font-weight:600}
+.form-card__sub{margin:0 0 1.2rem;font-size:.93rem;color:var(--muted)}
+
+.progress{height:4px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:.8rem}
+.progress span{display:block;height:100%;width:33%;background:var(--green);border-radius:99px;transition:width .3s ease}
+.step-label{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 1.5rem}
+
+.question{display:none;border:0;padding:0;margin:0;min-width:0}
+.question.is-active{display:block}
+.question legend{padding:0;margin:0 0 .5rem;font-size:1.32rem;line-height:1.15;letter-spacing:-.03em;font-weight:800;max-width:26ch}
+@media (min-width:520px){ .question legend{font-size:1.6rem} }
+.question__hint{margin:0 0 1.1rem;font-size:.88rem;color:var(--muted)}
+.choices{display:grid;gap:.55rem;margin:1.3rem 0 0}
+@media (min-width:440px){ .choices{grid-template-columns:1fr 1fr} }
+.choice{position:relative;display:block;cursor:pointer}
+.choice input{position:absolute;opacity:0;width:1px;height:1px}
+.choice span{
+  display:flex;align-items:center;gap:.6rem;
+  min-height:54px;padding:.8rem .9rem;
+  border:1px solid #cfd9cc;border-radius:10px;
+  font-size:.94rem;font-weight:650;line-height:1.25;
+  background:#fff;transition:border-color .15s ease,background-color .15s ease,box-shadow .15s ease;
+}
+.choice span::before{
+  content:"";flex:0 0 auto;width:16px;height:16px;border-radius:50%;
+  border:1.5px solid #a9b8a5;background:#fff;transition:all .15s ease;
+}
+.choice:hover span{border-color:var(--green)}
+.choice input:checked + span{border-color:var(--green);background:#eef7e2;box-shadow:inset 0 0 0 1px var(--green)}
+.choice input:checked + span::before{border-color:var(--green);background:var(--green);box-shadow:inset 0 0 0 3px #fff}
+.choice input:focus-visible + span{outline:3px solid var(--green);outline-offset:2px}
+
+.fields{display:grid;gap:.9rem;margin:1.3rem 0 0}
+@media (min-width:520px){ .fields{grid-template-columns:1fr 1fr} }
+.field{display:grid;gap:.4rem}
+.field label{font-size:.82rem;font-weight:700;color:var(--ink)}
+.field input{
+  width:100%;min-height:52px;padding:.8rem .9rem;
+  border:1px solid #cfd9cc;border-radius:10px;background:#fff;color:var(--ink);
+  font:inherit;font-size:1rem;
+}
+.field input:focus{outline:3px solid var(--green);outline-offset:1px;border-color:var(--green)}
+.field input:focus:not(:focus-visible){outline:3px solid var(--green)}
+.field__hint{font-size:.74rem;color:var(--muted)}
+
+.form-actions{margin-top:1.35rem;display:grid;gap:.7rem}
+.form-actions .btn{width:100%}
+.form-error{
+  margin:.9rem 0 0;font-size:.86rem;font-weight:600;color:#8c2f14;
+  background:#fdeee6;border:1px solid #f3c7b2;border-radius:8px;padding:.65rem .8rem;
+}
+.form-error:empty{display:none}
+.privacy-note{margin:1rem 0 0;font-size:.76rem;line-height:1.55;color:var(--muted)}
+.privacy-note a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+.privacy-note button{
+  background:none;border:0;padding:0;font:inherit;color:var(--ink);
+  text-decoration:underline;text-underline-offset:2px;cursor:pointer;
+}
+.privacy-note button:hover{color:var(--green)}
+
+.result{display:none;padding:.2rem 0}
+.result.is-visible{display:block}
+.result h3{font-size:1.4rem;margin-bottom:.6rem}
+.result p{color:var(--muted);font-size:.95rem;margin-bottom:1.1rem}
+/* Estado bloqueado: processo já iniciado neste navegador */
+.locked{padding:.2rem 0}
+.locked__badge{
+  display:inline-flex;align-items:center;gap:.45rem;
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--green);background:#eef7e2;border:1px solid #cfe3bd;
+  border-radius:999px;padding:.35rem .7rem;margin-bottom:1rem;
+}
+.locked h3{font-size:1.35rem;margin:0 0 .6rem;letter-spacing:-.03em}
+.locked p{color:var(--muted);font-size:.94rem;margin:0 0 1rem;max-width:42ch}
+.locked__steps{
+  border-top:1px solid var(--line);margin:1.1rem 0 0;padding-top:.9rem;
+  display:grid;gap:.55rem;font-size:.88rem;color:var(--muted);
+}
+.locked__steps li{display:grid;grid-template-columns:1.4rem 1fr;gap:.5rem;align-items:start}
+.locked__steps svg{width:15px;height:15px;margin-top:.2rem;color:var(--green);flex:0 0 auto}
+.locked__ref{
+  font-family:var(--mono);font-size:.7rem;color:var(--muted);
+  margin-top:1rem;padding-top:.8rem;border-top:1px dashed var(--line);
+  word-break:break-all;
+}
+.result .btn{width:100%}
+.form-card.is-done form{display:none}
+.form-card.is-done .result{display:block}
+.form-card.is-done .form-card__sub,
+.form-card.is-done .progress,
+.form-card.is-done .step-label{display:none}
+/* ---------- Como funciona ---------- */
+.how{background:var(--deep);color:#fff;scroll-margin-top:70px;padding:3.5rem 0}
+@media (min-width:760px){ .how{padding:6rem 0} }
+.how h2{color:#fff}
+.steps{display:grid;gap:0;margin-top:2.5rem;border-top:1px solid rgba(255,255,255,.22)}
+.step{padding:1.5rem 0;border-bottom:1px solid rgba(255,255,255,.22)}
+.step__num{font-family:var(--mono);font-size:.75rem;letter-spacing:.1em;color:var(--lime)}
+.step h3{font-size:1.35rem;margin:1.1rem 0 .55rem;letter-spacing:-.03em}
+.step p{margin:0;color:#c4d6c9;font-size:.95rem;max-width:38ch}
+@media (min-width:820px){
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .step{padding:1.7rem 2rem 1.7rem 0;border-bottom:0;border-right:1px solid rgba(255,255,255,.16)}
+  .step:last-child{border-right:0;padding-right:0}
+  .step h3{font-size:1.5rem}
+  .step p{font-size:1rem}
+}
+
+/* ---------- Áreas ---------- */
+.areas__head{display:grid;gap:1.2rem;margin-bottom:2rem}
+.area-grid{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.area{
+  display:grid;grid-template-columns:3.6rem 1fr;gap:1rem;align-items:center;
+  padding:1rem;background:var(--card);text-decoration:none;
+  transition:background-color .16s ease;
+}
+.area:hover{background:#f7faf3}
+.area img{width:3.6rem;height:3.6rem;border-radius:8px;object-fit:cover}
+.area__body{min-width:0}
+.area h3{font-size:1.12rem;letter-spacing:-.025em;margin-bottom:.25rem}
+.area p{margin:0;font-size:.86rem;color:var(--muted);line-height:1.4}
+.area__go{display:flex;align-items:center;gap:.4rem;margin-top:.5rem;font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+.area:hover .area__go span{transform:translateX(3px)}
+.area__go span{transition:transform .16s ease}
+@media (min-width:700px){
+  .area-grid{grid-template-columns:1fr 1fr}
+  .area{grid-template-columns:7.5rem 1fr;gap:1.3rem;padding:1.1rem 1.3rem 1.1rem 1.1rem}
+  .area img{width:7.5rem;height:7.5rem}
+  .area h3{font-size:1.22rem}
+  .area p{font-size:.92rem}
+}
+@media (min-width:1000px){
+  .area-grid{grid-template-columns:1fr 1fr 1fr 1fr}
+  .area{grid-template-columns:1fr;gap:.9rem;padding:1.1rem;align-items:start;align-content:start}
+  .area img{width:100%;height:auto;aspect-ratio:1;border-radius:8px}
+  .area p{min-height:5.4em}
+}
+.areas__foot{margin-top:1.4rem;font-size:.8rem;color:var(--muted);max-width:60ch}
+
+/* ---------- Instituição ---------- */
+.inst{background:var(--card);border-block:1px solid var(--line)}
+.inst__inner{display:grid;gap:1.75rem}
+.inst img{width:100%;border-radius:8px;aspect-ratio:3/2;object-fit:cover}
+.inst__txt{max-width:50ch}
+.inst__txt p{color:var(--muted);font-size:.98rem;margin:0 0 .9rem}
+.inst__txt p:last-child{margin-bottom:0}
+.inst__txt strong{color:var(--ink);font-weight:750}
+@media (min-width:860px){
+  .inst__inner{grid-template-columns:.85fr 1.15fr;gap:3.5rem;align-items:center}
+  .inst__txt p{font-size:1.02rem}
+}
+
+/* ---------- FAQ ---------- */
+.faq__grid{display:grid;gap:2rem}
+.faq-list{border-top:1px solid var(--ink)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item summary{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;
+  padding:1.15rem 0;cursor:pointer;list-style:none;
+  font-weight:750;font-size:1.02rem;letter-spacing:-.02em;line-height:1.3;
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{
+  content:"";flex:0 0 auto;width:14px;height:14px;margin-top:.35rem;
+  background:
+    linear-gradient(var(--green),var(--green)) center/14px 1.5px no-repeat,
+    linear-gradient(var(--green),var(--green)) center/1.5px 14px no-repeat;
+  transition:transform .2s ease;
+}
+.faq-item[open] summary::after{background:linear-gradient(var(--green),var(--green)) center/14px 1.5px no-repeat}
+.faq-item[open] summary{color:var(--green)}
+.faq-item summary:hover{color:var(--green)}
+.faq-item .faq-a{padding:0 0 1.25rem;max-width:60ch}
+.faq-item .faq-a p{margin:0;color:var(--muted);font-size:.94rem}
+@media (min-width:900px){
+  .faq__grid{grid-template-columns:.8fr 1.2fr;gap:4rem}
+  .faq-item summary{font-size:1.1rem;padding:1.35rem 0}
+}
+
+/* ---------- CTA final ---------- */
+.final{
+  background:var(--deep);color:#fff;
+  padding:4rem 0;text-align:left;
+  border-top:1px solid #1d4f38;
+}
+.final h2{font-size:clamp(2rem,8vw,3.9rem);color:#fff;max-width:20ch;margin-bottom:1.1rem}
+.final p{color:#c4d6c9;max-width:42ch;margin-bottom:1.9rem}
+.final__actions{display:grid;gap:.75rem}
+@media (min-width:560px){ .final__actions{display:flex;flex-wrap:wrap;gap:.9rem} .final__actions .btn{width:auto} }
+@media (min-width:900px){ .final{padding:6.5rem 0} .final__inner{display:grid;grid-template-columns:1.3fr .7fr;gap:3rem;align-items:end} }
+
+/* ---------- Footer ---------- */
+.site-footer{background:#0c2f23;color:#a9bfb1;font-size:.82rem;padding:2.25rem 0 2.5rem}
+.site-footer a{color:#dfe9e1;text-decoration:none;border-bottom:1px solid rgba(223,233,225,.3);padding-bottom:1px}
+.site-footer a:hover{color:#fff;border-color:var(--lime)}
+.footer-grid{display:grid;gap:1.75rem}
+.footer-brand{display:block}
+.footer-brand .brand{display:inline-flex;align-items:center;gap:.6rem;margin-bottom:.9rem}
+.footer-brand .brand img{width:36px;height:36px;object-fit:contain}
+.footer-brand .brand__name{color:#fff;font-size:1.08rem}
+.footer-brand .brand__sub{color:var(--lime);font-size:.55rem}
+.footer-brand p{margin:0;max-width:30ch;line-height:1.6}
+.footer-col h3{
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--lime);margin:0 0 .7rem;font-weight:600;
+}
+.footer-col ul{display:grid;gap:.5rem}
+.footer-col li{line-height:1.5}
+.footer-col address{font-style:normal;line-height:1.6}
+.footer-bottom{
+  margin-top:2rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.14);
+  display:grid;gap:.6rem;font-size:.74rem;color:#8fa79a;
+}
+.footer-bottom button,.footer-col button{
+  background:none;border:0;padding:0;font:inherit;color:#dfe9e1;cursor:pointer;
+  border-bottom:1px solid rgba(223,233,225,.3);text-align:left;
+}
+.footer-bottom button{justify-self:start}
+.footer-bottom button:hover,.footer-col button:hover{color:#fff;border-color:var(--lime)}
+@media (min-width:780px){
+  .footer-grid{grid-template-columns:1.35fr 1fr 1fr;gap:2.5rem}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+  .site-footer{padding-bottom:2.5rem}
+}
+
+/* ---------- Dialogs ---------- */
+dialog{
+  width:min(620px,calc(100% - 2rem));max-height:86vh;
+  border:1px solid var(--line);border-radius:16px;padding:0;
+  background:var(--card);color:var(--ink);
+  box-shadow:0 40px 80px -30px rgba(9,38,27,.5);
+}
+dialog::backdrop{background:rgba(9,32,24,.55)}
+.dialog__head{
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  padding:1.1rem 1.2rem;border-bottom:1px solid var(--line);
+  position:sticky;top:0;background:var(--card);border-radius:16px 16px 0 0;
+}
+.dialog__title{font-size:1.06rem;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.dialog__close{
+  border:1px solid var(--line);background:#fff;border-radius:8px;
+  width:38px;height:38px;font-size:1.1rem;line-height:1;cursor:pointer;color:var(--ink);
+}
+.dialog__close:hover{background:var(--paper)}
+.dialog__body{padding:1.2rem 1.25rem 1.6rem;font-size:.9rem;color:var(--muted)}
+.dialog__body h3{font-size:.95rem;color:var(--ink);margin:1.2rem 0 .4rem}
+.dialog__body h3:first-child{margin-top:0}
+.dialog__body p{margin:0 0 .8rem}
+.dialog__body ul{margin:0 0 .8rem;display:grid;gap:.4rem}
+.dialog__body li{padding-left:1rem;position:relative}
+.dialog__body li::before{content:"—";position:absolute;left:0;color:var(--green)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="#top" aria-label="Nacional Tec — início">
+      <img src="marca-nacional-tec.webp" width="300" height="226" alt="" fetchpriority="high" decoding="async">
+      <span class="brand__txt">
+        <span class="brand__name">Nacional Tec</span>
+        <span class="brand__sub">Colégio Técnico Nacional</span>
+      </span>
+    </a>
+    <a class="header-cta" href="#eligibilidade">Verificar meu perfil <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+
+<main id="main">
+  <span id="top"></span>
+
+  <!-- ============ 1. HERO ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">Certificação por competência</p>
+        <h1 id="hero-title">Sua experiência já vale um <em>diploma técnico</em>.</h1>
+        <p class="hero__lead">Formalize o que você já sabe, avance na carreira e conquiste uma formação técnica com um processo online, objetivo e orientado para o mercado.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#eligibilidade">Quero verificar meu perfil <span class="btn__arrow" aria-hidden="true">→</span></a>
+          <a class="link-quiet" href="#como-funciona">Entenda como funciona</a>
+        </div>
+        <p class="hero__note">Pré-avaliação gratuita · sem compromisso de avançar</p>
+      </div>
+
+      <div class="hero__media">
+        <div class="hero__plate" aria-hidden="true"></div>
+        <div class="hero__frame">
+          <img src="hero-eletrotecnica.webp" width="760" height="950"
+               alt="Técnica em eletrotécnica de capacete, óculos de proteção e luvas, conferindo um quadro elétrico com um tablet na mão."
+               fetchpriority="high" decoding="async">
+        </div>
+        <p class="hero__caption"><span>Experiência prática</span><span>Processo 100% online</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. FAIXA DE NÚMEROS ============ -->
+  <section class="stats" aria-label="Números do processo">
+    <div class="wrap">
+      <div class="stats__grid">
+        <div class="stat"><span class="stat__num">100%</span><span class="stat__label">online</span></div>
+        <div class="stat"><span class="stat__num">60+</span><span class="stat__label">opções de cursos</span></div>
+        <div class="stat"><span class="stat__num">1</span><span class="stat__label">diagnóstico gratuito</span></div>
+        <div class="stat"><span class="stat__num">0</span><span class="stat__label">obrigação de avançar</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. PRÉ-AVALIAÇÃO (id obrigatório) ============ -->
+  <section class="section qualify" id="eligibilidade" aria-labelledby="depois-title">
+    <div class="wrap qualify__grid">
+      <div class="qualify__copy">
+        <p class="eyebrow">Faça uma pré-avaliação</p>
+        <h2 id="depois-title">O que acontece depois da pré-avaliação</h2>
+        <p class="lead">O atendimento é individual e começa pela análise do seu perfil. Você recebe explicações sobre requisitos, documentos e condições aplicáveis ao seu caso — antes de decidir qualquer coisa.</p>
+        <ul class="check-list">
+          <li>
+            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10.5l4.2 4.2L17 5.5"/></svg>
+            <span><strong>Orientação personalizada</strong><br>Nossa equipe fala com você pelo WhatsApp.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10.5l4.2 4.2L17 5.5"/></svg>
+            <span><strong>Processo explicado</strong><br>Entenda cada etapa antes de prosseguir.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10.5l4.2 4.2L17 5.5"/></svg>
+            <span><strong>Escolha consciente</strong><br>Consulte condições e requisitos do seu perfil.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="form-card" id="formCard">
+        <p class="form-card__title">Pré-avaliação gratuita</p>
+        <p class="form-card__sub" id="formIntro">Três perguntas rápidas. Ao final, você recebe um diagnóstico gratuito pelo WhatsApp.</p>
+
+        <div class="progress" role="progressbar" aria-labelledby="stepLabel" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" id="progressWrap">
+          <span id="progressBar" style="width:33.33%"></span>
+        </div>
+        <p class="step-label" id="stepLabel">Etapa 1 de 3</p>
+
+        <form id="qualificationForm" novalidate>
+          <!-- P1 -->
+          <fieldset class="question is-active" data-step="escolaridade">
+            <legend tabindex="-1">Você já concluiu o Ensino Médio?</legend>
+            <p class="question__hint">Essa informação ajuda a indicar o caminho correto para sua formação.</p>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="ensinoMedio" value="sim" required><span>Sim, já concluí</span></label>
+              <label class="choice"><input type="radio" name="ensinoMedio" value="nao"><span>Ainda não</span></label>
+            </div>
+          </fieldset>
+
+          <!-- P2 (condicional, mesmo fluxo da página atual) -->
+          <fieldset class="question" data-step="eja">
+            <legend tabindex="-1">Conclua o EJA e comece seu Curso Técnico em seguida. Tem interesse?</legend>
+            <p class="question__hint">O EJA pode ser o primeiro passo para você continuar sua jornada de formação.</p>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="eja" value="sim"><span>Sim, tenho interesse</span></label>
+              <label class="choice"><input type="radio" name="eja" value="nao"><span>Não tenho interesse</span></label>
+            </div>
+          </fieldset>
+
+          <!-- P3 -->
+          <fieldset class="question" data-step="experiencia">
+            <legend tabindex="-1">Você tem experiência na sua área?</legend>
+            <p class="question__hint">Conte com orientação para entender se o seu histórico pode ser aproveitado no processo.</p>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="experiencia" value="sim"><span>Sim, tenho experiência</span></label>
+              <label class="choice"><input type="radio" name="experiencia" value="nao"><span>Ainda não</span></label>
+            </div>
+          </fieldset>
+
+          <!-- P4 — contato -->
+          <fieldset class="question" data-step="contato">
+            <legend tabindex="-1">Como podemos falar com você?</legend>
+            <p class="question__hint">Preencha seus dados para receber seu diagnóstico gratuito e orientação pelo WhatsApp.</p>
+            <div class="fields">
+              <div class="field">
+                <label for="nome">Nome completo</label>
+                <input type="text" id="nome" name="nome_completo" autocomplete="name" placeholder="Seu nome" required minlength="2">
+              </div>
+              <div class="field">
+                <label for="telefone">WhatsApp</label>
+                <input type="tel" id="telefone" name="telefone" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000" required>
+                <span class="field__hint">Com DDD. Usamos apenas para o contato do atendimento.</span>
+              </div>
+            </div>
+          </fieldset>
+
+          <p class="form-error" id="formError" role="alert" aria-live="polite"></p>
+
+          <div class="form-actions">
+            <button class="btn btn--primary" type="submit" id="submitBtn">Continuar <span class="btn__arrow" aria-hidden="true">→</span></button>
+          </div>
+
+          <p class="privacy-note">
+            Seus dados são usados apenas para este atendimento.
+            <button type="button" data-open-privacy>Política de Privacidade</button>.
+          </p>
+          <div class="sr-only" aria-live="polite" id="stepAnnounce"></div>
+        </form>
+
+        <div class="result" id="formResult" tabindex="-1">
+          <h3 id="resultTitle">Cadastro recebido.</h3>
+          <p id="resultText">Em breve entraremos em contato para orientar você.</p>
+        </div>
+
+        <!-- Trava: exibida quando o processo já foi iniciado neste navegador -->
+        <div class="locked" id="formLocked" hidden>
+          <p class="locked__badge">
+            <svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg>
+            Pré-avaliação já iniciada
+          </p>
+          <h3>Já temos o seu contato.</h3>
+          <p id="lockedIntro">Não é preciso responder de novo. Nossa equipe segue com o atendimento pelo WhatsApp que você informou.</p>
+          <ul class="locked__steps">
+            <li>
+              <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10.5l4.2 4.2L17 5.5"/></svg>
+              <span>Recebemos suas respostas e seus dados de contato.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10.5l4.2 4.2L17 5.5"/></svg>
+              <span>O próximo passo é a análise do seu perfil pela equipe.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10.5l4.2 4.2L17 5.5"/></svg>
+              <span>As condições e os requisitos são explicados antes de você decidir.</span>
+            </li>
+          </ul>
+          <p class="locked__ref" id="lockedRef" hidden></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. COMO FUNCIONA (id obrigatório) ============ -->
+  <section class="how" id="como-funciona" aria-labelledby="como-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow eyebrow--lime">Passo a passo</p>
+        <h2 class="h2" id="como-title">Como funciona a certificação por competência</h2>
+        <p class="lead lead--dark" style="margin-top:1.1rem">Você não precisa começar do zero. O processo parte da sua trajetória e orienta cada etapa até a formalização da sua formação.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step__num">01</span>
+          <h3>Verifique seu perfil</h3>
+          <p>Confira os requisitos básicos e descubra se a certificação por competência faz sentido para você.</p>
+        </li>
+        <li class="step">
+          <span class="step__num">02</span>
+          <h3>Envie seus documentos</h3>
+          <p>Apresente sua escolaridade e os comprovantes da experiência profissional para avaliação.</p>
+        </li>
+        <li class="step">
+          <span class="step__num">03</span>
+          <h3>Avance com orientação</h3>
+          <p>Receba direcionamento sobre o curso e as próximas etapas do seu processo de formação.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ 5. ÁREAS DE CURSO ============ -->
+  <section class="section" id="areas" aria-labelledby="areas-title">
+    <div class="wrap">
+      <div class="areas__head">
+        <div class="section-head">
+          <p class="eyebrow">São mais de 60 cursos</p>
+          <h2 class="h2" id="areas-title">Áreas de curso</h2>
+        </div>
+        <p class="lead">Quatro das áreas mais procuradas por quem já trabalha na função. O curso indicado para o seu caso é definido no atendimento.</p>
+      </div>
+
+      <div class="area-grid">
+        <a class="area" href="#eligibilidade" data-area="Enfermagem">
+          <img src="area-enfermagem.webp" width="220" height="220" loading="lazy" decoding="async"
+               alt="Profissional de enfermagem medindo sinais em monitor ao lado do leito.">
+          <div class="area__body">
+            <h3>Enfermagem</h3>
+            <p>Para quem já atua em cuidado, assistência e rotinas de saúde.</p>
+            <span class="area__go">Ver meu perfil <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="area" href="#eligibilidade" data-area="Eletrotécnica">
+          <img src="area-eletrotecnica.webp" width="220" height="220" loading="lazy" decoding="async"
+               alt="Eletricista com capacete e luvas verificando quadro de distribuição elétrica com tablet.">
+          <div class="area__body">
+            <h3>Eletrotécnica</h3>
+            <p>Para quem trabalha com instalações, painéis e manutenção elétrica.</p>
+            <span class="area__go">Ver meu perfil <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="area" href="#eligibilidade" data-area="Mecânica">
+          <img src="area-mecanica.webp" width="220" height="220" loading="lazy" decoding="async"
+               alt="Dois técnicos ajustando um conjunto mecânico em bancada de manutenção industrial.">
+          <div class="area__body">
+            <h3>Mecânica</h3>
+            <p>Para quem atua em manutenção, montagem e processos industriais.</p>
+            <span class="area__go">Ver meu perfil <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
+        <a class="area" href="#eligibilidade" data-area="Segurança do Trabalho">
+          <img src="area-seguranca.webp" width="220" height="220" loading="lazy" decoding="async"
+               alt="Trabalhador com capacete de segurança e colete refletivo em canteiro de obras.">
+          <div class="area__body">
+            <h3>Segurança do Trabalho</h3>
+            <p>Para quem acompanha prevenção, normas e rotinas de segurança.</p>
+            <span class="area__go">Ver meu perfil <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </div>
+
+      <p class="areas__foot">A lista completa de cursos é apresentada durante o atendimento, conforme a sua área de experiência.</p>
+    </div>
+  </section>
+
+  <!-- ============ 6. INSTITUIÇÃO ============ -->
+  <section class="section section--tight inst" aria-label="Sobre o Colégio Técnico Nacional">
+    <div class="wrap inst__inner">
+      <img src="colegio-tecnico-nacional.webp" width="900" height="600" loading="lazy" decoding="async"
+           alt="Sala de aula técnica com estudantes em pranchetas de desenho durante atividade orientada.">
+      <div class="inst__txt">
+        <p class="eyebrow" style="margin-bottom:.9rem">A instituição</p>
+        <p><strong>Colégio Técnico Nacional</strong> atua em educação profissional com foco em quem já construiu experiência de trabalho e quer dar forma a essa trajetória.</p>
+        <p>O atendimento é feito por uma equipe própria, de forma individual, a partir da pré-avaliação — da primeira análise do perfil até o envio dos documentos.</p>
+        <p>O processo é 100% online, com mais de 60 opções de cursos técnicos, e começa por uma pré-avaliação gratuita, sem obrigação de avançar.</p>
+        <p>Antes de qualquer decisão, você recebe por escrito as condições, os requisitos e as etapas que se aplicam ao seu caso.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7. DÚVIDAS FREQUENTES ============ -->
+  <section class="section" id="duvidas" aria-labelledby="faq-title">
+    <div class="wrap faq__grid">
+      <div class="section-head">
+        <p class="eyebrow">Antes de decidir</p>
+        <h2 class="h2" id="faq-title">Dúvidas frequentes</h2>
+        <p class="lead" style="margin-top:1.1rem">Respostas diretas sobre o processo. O que for específico do seu caso é confirmado no atendimento.</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" name="faq">
+          <summary>Técnico por competência é reconhecido pelo MEC?</summary>
+          <div class="faq-a"><p>O reconhecimento depende da instituição, do curso e da situação de cada documento — não é algo que se resolve por suposição. Na pré-avaliação, informamos o que se aplica ao seu perfil e como conferir o registro antes de qualquer decisão.</p></div>
+        </details>
+
+        <details class="faq-item" name="faq">
+          <summary>Diploma por competência é válido?</summary>
+          <div class="faq-a"><p>A certificação por competência é um caminho previsto na legislação educacional para quem já tem experiência comprovada. A validade e as condições específicas do seu curso são explicadas no atendimento, com base na sua escolaridade e no seu histórico profissional.</p></div>
+        </details>
+
+        <details class="faq-item" name="faq">
+          <summary>Como funciona a avaliação por competência?</summary>
+          <div class="faq-a"><p>A avaliação parte do que você já sabe fazer: escolaridade e comprovantes de experiência na área são analisados pelo time. A partir disso, você recebe a indicação das etapas, dos documentos e das condições aplicáveis ao seu caso.</p></div>
+        </details>
+
+        <details class="faq-item" name="faq">
+          <summary>Precisa de ensino médio completo?</summary>
+          <div class="faq-a"><p>O Ensino Médio concluído é o requisito de escolaridade considerado no processo. Se você ainda não concluiu, a orientação explica os caminhos possíveis — incluindo o EJA — antes de você avançar.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 8. CTA FINAL ============ -->
+  <section class="final" aria-labelledby="final-title">
+    <div class="wrap final__inner">
+      <div>
+        <h2 id="final-title">Pronto para descobrir o seu caminho?</h2>
+        <p>Faça a pré-avaliação e avance com mais clareza.</p>
+      </div>
+      <div class="final__actions">
+        <a class="btn btn--lime" href="#eligibilidade">Começar minha pré-avaliação <span class="btn__arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ 9. RODAPÉ ============ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="brand">
+          <img src="marca-nacional-tec.webp" width="300" height="226" loading="lazy" decoding="async" alt="">
+          <span class="brand__txt">
+            <span class="brand__name">Nacional Tec</span>
+            <span class="brand__sub">Colégio Técnico Nacional</span>
+          </span>
+        </span>
+        <p>Certificação técnica por competência, com pré-avaliação gratuita e atendimento individual.</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Endereço</h3>
+        <address>
+          Rua Luiz Rodrigues dos Santos, 44<br>
+          3º andar, sala 302 — Todos os Santos<br>
+          Coronel Fabriciano/MG — 35170-061
+        </address>
+      </div>
+
+      <div class="footer-col">
+        <h3>Institucional</h3>
+        <ul>
+          <li>CNPJ 61.458.799/0001-59</li>
+          <li>Colegio Tecnico Nacional Ead Ltda</li>
+          <li><button type="button" data-open-contact>Contato</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Nacional Tec</span>
+      <span>
+        <button type="button" data-open-privacy>Política de Privacidade</button>
+        &nbsp;·&nbsp;
+        <button type="button" data-open-contact>Contato</button>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<noscript>
+  <div style="padding:1rem 1.1rem;background:#0c2f23;color:#fff;font:400 .9rem/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+    O formulário de pré-avaliação precisa de JavaScript ativado no navegador para funcionar.
+    Se preferir, volte a esta página com o JavaScript habilitado.
+  </div>
+</noscript>
+
+<!-- Política de Privacidade (sem link morto) -->
+<dialog id="privacyDialog" aria-labelledby="privacyTitle">
+  <div class="dialog__head">
+    <p class="dialog__title" id="privacyTitle" role="heading" aria-level="2">Política de Privacidade</p>
+    <button class="dialog__close" type="button" data-close-dialog aria-label="Fechar">✕</button>
+  </div>
+  <div class="dialog__body">
+    <h3>Quais dados coletamos</h3>
+    <p>Nome completo, número de WhatsApp e as respostas da pré-avaliação (Ensino Médio concluído, interesse em EJA e experiência na área).</p>
+
+    <h3>Para que usamos</h3>
+    <ul>
+      <li>Analisar seu perfil e entrar em contato pelo WhatsApp sobre a certificação.</li>
+      <li>Explicar requisitos, documentos e condições aplicáveis ao seu caso.</li>
+    </ul>
+    <p>Não vendemos nem cedemos seus dados para outras finalidades.</p>
+
+    <h3>Origem do contato</h3>
+    <p>Se você chegou por um anúncio, registramos códigos de campanha (como gclid, fbclid, utm_source, utm_medium e utm_campaign) apenas para entender qual anúncio trouxe você.</p>
+
+    <h3>Seus direitos</h3>
+    <p>Você pode pedir acesso, correção ou exclusão dos seus dados a qualquer momento pelo próprio canal em que o atendimento foi iniciado.</p>
+
+    <h3>Controlador</h3>
+    <p>Colegio Tecnico Nacional Ead Ltda — CNPJ 61.458.799/0001-59<br>
+    Rua Luiz Rodrigues dos Santos, 44, 3º andar, sala 302 — Todos os Santos<br>
+    Coronel Fabriciano/MG — 35170-061</p>
+  </div>
+</dialog>
+
+<!-- Contato -->
+<dialog id="contactDialog" aria-labelledby="contactTitle">
+  <div class="dialog__head">
+    <p class="dialog__title" id="contactTitle" role="heading" aria-level="2">Contato</p>
+    <button class="dialog__close" type="button" data-close-dialog aria-label="Fechar">✕</button>
+  </div>
+  <div class="dialog__body">
+    <p>O atendimento é individual e começa pela pré-avaliação gratuita. Ao enviar suas respostas, nossa equipe entra em contato pelo número informado no formulário.</p>
+    <ul>
+      <li><a href="#eligibilidade" data-close-and-go="eligibilidade">Ir para a pré-avaliação</a></li>
+      <li><button type="button" data-open-privacy>Política de Privacidade</button></li>
+    </ul>
+    <h3>Endereço</h3>
+    <p>Rua Luiz Rodrigues dos Santos, 44<br>3º andar, sala 302 — Todos os Santos<br>Coronel Fabriciano/MG — 35170-061</p>
+    <p style="margin-bottom:0"><strong>CNPJ</strong> 61.458.799/0001-59</p>
+  </div>
+</dialog>
+
+<!-- ============ JSON-LD ============ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "@id": "https://site.colegiotecniconacional.com.br/#organizacao",
+  "name": "Colégio Técnico Nacional",
+  "alternateName": "Nacional Tec",
+  "url": "https://site.colegiotecniconacional.com.br/",
+  "logo": "https://site.colegiotecniconacional.com.br/assets/marca-nacional-tec.webp",
+  "image": "https://site.colegiotecniconacional.com.br/assets/og-nacional-tec.jpg",
+  "description": "Certificação técnica por competência com pré-avaliação gratuita, processo 100% online e orientação especializada para quem já tem experiência profissional.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Rua Luiz Rodrigues dos Santos, 44, 3º andar, sala 302 — Todos os Santos",
+    "addressLocality": "Coronel Fabriciano",
+    "addressRegion": "MG",
+    "postalCode": "35170-061",
+    "addressCountry": "BR"
+  },
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "CNPJ",
+    "value": "61.458.799/0001-59"
+  },
+  "areaServed": "BR"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Técnico por competência é reconhecido pelo MEC?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "O reconhecimento depende da instituição, do curso e da situação de cada documento — não é algo que se resolve por suposição. Na pré-avaliação, informamos o que se aplica ao seu perfil e como conferir o registro antes de qualquer decisão."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Diploma por competência é válido?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A certificação por competência é um caminho previsto na legislação educacional para quem já tem experiência comprovada. A validade e as condições específicas do seu curso são explicadas no atendimento, com base na sua escolaridade e no seu histórico profissional."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como funciona a avaliação por competência?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A avaliação parte do que você já sabe fazer: escolaridade e comprovantes de experiência na área são analisados pelo time. A partir disso, você recebe a indicação das etapas, dos documentos e das condições aplicáveis ao seu caso."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Precisa de ensino médio completo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "O Ensino Médio concluído é o requisito de escolaridade considerado no processo. Se você ainda não concluiu, a orientação explica os caminhos possíveis — incluindo o EJA — antes de você avançar."
+      }
+    }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  /* Webhook do Google Apps Script — implantação vinculada à planilha nova.
+     Para trocar de planilha: cole o novo script em Extensões > Apps Script da
+     planilha, publique como App da Web ("Qualquer pessoa") e substitua a URL. */
+  var SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyh4-Aq_K77l33R35qcAqBSxHXtamiLub3bb2VXryjruSRFI1jrcjo0CUnc9gJtkBI4CA/exec';
+
+  var form = document.getElementById('qualificationForm');
+  var card = document.getElementById('formCard');
+  var stepLabel = document.getElementById('stepLabel');
+  var progressBar = document.getElementById('progressBar');
+  var progressWrap = document.getElementById('progressWrap');
+  var errorBox = document.getElementById('formError');
+  var announce = document.getElementById('stepAnnounce');
+  var submitBtn = document.getElementById('submitBtn');
+  var resultBox = document.getElementById('formResult');
+  var resultTitle = document.getElementById('resultTitle');
+  var resultText = document.getElementById('resultText');
+  var intro = document.getElementById('formIntro');
+  var lockedBox = document.getElementById('formLocked');
+  var lockedRef = document.getElementById('lockedRef');
+  var lockedIntro = document.getElementById('lockedIntro');
+
+  var pendingArea = '';
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+
+  /* ============================================================
+     TRAVA DA PRÉ-AVALIAÇÃO
+     Uma vez que o lead avança além da primeira pergunta (ou envia
+     o formulário), ele não pode repetir o processo. Três camadas:
+       1. marca no navegador (localStorage) — pega o refresh e o
+          "responder de novo" imediatamente;
+       2. trava por identificação no servidor (Apps Script) — pega
+          outro navegador/aba anônima com o mesmo WhatsApp
+          (o navegador não tem acesso ao IP do visitante);
+       3. bloqueio do botão e do campo para o envio não ser refeito.
+     ============================================================ */
+  var LOCK_KEY = 'ntec_preavaliacao_v1';
+  var lock = null;
+
+  function readLock() {
+    try {
+      var raw = window.localStorage.getItem(LOCK_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+
+  function saveLock(data) {
+    lock = data;
+    try { window.localStorage.setItem(LOCK_KEY, JSON.stringify(data)); } catch (e) { /* modo privado */ }
+  }
+
+  /** Mostra o estado bloqueado no lugar do formulário. */
+  function applyLock(data) {
+    card.classList.add('is-done', 'is-locked');
+    lockedBox.hidden = false;
+    resultBox.classList.remove('is-visible');
+
+    if (data && data.stage === 'step-2') {
+      lockedIntro.textContent = 'Você já começou a responder. O atendimento continua pelo WhatsApp que você informar — não é preciso recomeçar.';
+    }
+
+    if (data && data.ref) {
+      lockedRef.hidden = false;
+      lockedRef.textContent = 'Protocolo ' + data.ref;
+    }
+    announce.textContent = 'Pré-avaliação já iniciada neste navegador. O atendimento continua pelo WhatsApp informado.';
+  }
+
+  /* trava já existente ao carregar a página */
+  lock = readLock();
+  if (lock && lock.locked) applyLock(lock);
+
+  function answer(name) {
+    var el = form.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+
+  /** Verifica no servidor se aquele WhatsApp já iniciou o processo. */
+  function serverCheck(telDigits) {
+    var url = SHEETS_WEBHOOK_URL + '?check_phone=' + encodeURIComponent(telDigits);
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 6000) : null;
+
+    return fetch(url, ctrl ? { signal: ctrl.signal } : {})
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (timer) clearTimeout(timer);
+        return data && data.exists ? data : null;
+      })
+      .catch(function () {
+        if (timer) clearTimeout(timer);
+        return null; /* falha de rede não pode travar o lead */
+      });
+  }
+
+  /* ---------- passos (mesmo fluxo da página atual) ---------- */
+  function flowSteps() {
+    var steps = ['escolaridade'];
+    if (answer('ensinoMedio') === 'nao') steps.push('eja');
+    steps.push('experiencia', 'contato');
+    return steps;
+  }
+
+  var current = 'escolaridade';
+
+  function showStep(name) {
+    /* assim que o lead responde a primeira pergunta e avança,
+       o processo conta como iniciado e fica travado */
+    if (name !== 'escolaridade' && !(lock && lock.locked)) {
+      saveLock({
+        locked: true,
+        stage: 'step-2',
+        started_at: new Date().toISOString()
+      });
+    }
+
+    current = name;
+    var steps = flowSteps();
+    var panels = form.querySelectorAll('.question');
+    for (var i = 0; i < panels.length; i++) {
+      panels[i].classList.toggle('is-active', panels[i].dataset.step === name);
+    }
+    var idx = steps.indexOf(name);
+    var pct = Math.round(((idx + 1) / steps.length) * 100);
+    progressBar.style.width = pct + '%';
+    progressWrap.setAttribute('aria-valuemax', String(steps.length));
+    progressWrap.setAttribute('aria-valuenow', String(idx + 1));
+    stepLabel.textContent = 'Etapa ' + (idx + 1) + ' de ' + steps.length;
+    errorBox.textContent = '';
+    submitBtn.firstChild.nodeValue = (name === 'contato') ? 'Enviar pré-avaliação ' : 'Continuar ';
+
+    var legend = form.querySelector('.question.is-active legend');
+    if (legend) legend.focus({ preventScroll: true });
+    announce.textContent = 'Etapa ' + (idx + 1) + ' de ' + steps.length + ': ' + (legend ? legend.textContent : '');
+    scrollToCard();
+  }
+
+  function scrollToCard() {
+    var top = Math.max(card.getBoundingClientRect().top + window.pageYOffset - 80, 0);
+    if (Math.abs(window.pageYOffset - top) > 16) window.scrollTo({ top: top, behavior: 'smooth' });
+  }
+
+  function fail(message, focusEl) {
+    errorBox.textContent = message;
+    if (focusEl) focusEl.focus({ preventScroll: true });
+  }
+
+  function finish(opts) {
+    /* encerrou o fluxo: trava permanente, igual para os dois caminhos */
+    saveLock({
+      locked: true,
+      stage: opts.stage || 'finished',
+      ref: (lock && lock.ref) || '',
+      started_at: (lock && lock.started_at) || new Date().toISOString()
+    });
+
+    card.classList.add('is-done');
+    resultTitle.textContent = opts.title;
+    resultText.textContent = opts.text;
+    resultBox.classList.add('is-visible');
+    resultBox.focus({ preventScroll: true });
+    var top = Math.max(card.getBoundingClientRect().top + window.pageYOffset - 80, 0);
+    if (Math.abs(window.pageYOffset - top) > 16) window.scrollTo({ top: top, behavior: 'smooth' });
+  }
+
+  /* ---------- máscara de telefone ---------- */
+  var phone = document.getElementById('telefone');
+  phone.addEventListener('input', function () {
+    var d = this.value.replace(/\D/g, '').slice(0, 11);
+    var out = d;
+    if (d.length > 2 && d.length <= 6) out = '(' + d.slice(0, 2) + ') ' + d.slice(2);
+    else if (d.length > 6 && d.length <= 10) out = '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
+    else if (d.length > 10) out = '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+    this.value = out;
+  });
+
+  /* ---------- envio ---------- */
+  var qs = new URLSearchParams(window.location.search);
+  var gclid = (qs.get('gclid') || '').trim();
+  var fbclid = (qs.get('fbclid') || '').trim();
+  var utmSource = (qs.get('utm_source') || '').trim();
+  var utmMedium = (qs.get('utm_medium') || '').trim();
+  var utmCampaign = (qs.get('utm_campaign') || '').trim();
+
+  function makeLeadId() {
+    if (window.crypto && window.crypto.randomUUID) return 'google-' + window.crypto.randomUUID();
+    return 'google-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10);
+  }
+
+  function submitLead(nameValue, phoneValue) {
+    var params = new URLSearchParams({
+      id: makeLeadId(),
+      created_time: new Date().toISOString(),
+      ad_id: '',
+      ad_name: 'LP Google Ads',
+      adset_id: '',
+      adset_name: '',
+      campaign_id: qs.get('campaign_id') || '',
+      campaign_name: qs.get('campaign_name') || 'Google Ads',
+      form_id: '',
+      form_name: 'LP Google Ads - Pré-avaliação',
+      /* orgânico = nenhum identificador de anúncio.
+         Meta usa fbclid; Google usa gclid. Com qualquer um dos dois,
+         o lead é de campanha e não orgânico. */
+      is_organic: (gclid || fbclid) ? 'false' : 'true',
+      platform: 'ig',
+      fbclid: fbclid,
+      'já_concluiu_o_ensino_médio?': answer('ensinoMedio'),
+      'conclua_o_eja_e_comece_seu_curso_técnico_em_seguida._tem_interesse?': answer('eja'),
+      'tem_experiência_na_sua_área?': answer('experiencia'),
+      area_interesse: pendingArea,
+      gclid: gclid,
+      utm_source: utmSource,
+      utm_medium: utmMedium,
+      utm_campaign: utmCampaign,
+      nome_completo: nameValue,
+      telefone: phoneValue,
+      lead_status: 'CREATED',
+      source: 'google_ads_lp',
+      page_url: window.location.href
+    });
+
+    submitBtn.disabled = true;
+
+    /* Sem no-cors: precisamos ler a resposta para saber se o lead
+       foi gravado ou se o servidor recusou por duplicidade. */
+    fetch(SHEETS_WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+      body: params.toString(),
+      keepalive: true
+    })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        submitBtn.disabled = false;
+
+        /* servidor recusou: já existe lead com esse WhatsApp */
+        if (data && data.code === 'duplicate') {
+          saveLock({
+            locked: true,
+            stage: 'duplicate',
+            ref: data.ref || '',
+            started_at: (lock && lock.started_at) || new Date().toISOString()
+          });
+          applyLock(lock);
+          return;
+        }
+
+        saveLock({
+          locked: true,
+          stage: 'submitted',
+          ref: (data && data.ref) || '',
+          started_at: (lock && lock.started_at) || new Date().toISOString()
+        });
+
+        finish({
+          title: 'Cadastro recebido.',
+          text: 'Em breve entraremos em contato pelo número informado para orientar você.',
+          stage: 'submitted'
+        });
+        if (data && data.ref) {
+          lockedRef.hidden = false;
+          lockedRef.textContent = 'Protocolo ' + data.ref;
+        }
+
+        /* Meta Pixel — evento Lead.
+           Dispara só quando o lead foi realmente gravado: mesmo ponto em
+           que antes rodava a conversão do Google, agora no estado de
+           obrigado. Duplicata e erro de rede não contam como Lead. */
+        if (typeof window.fbq === 'function') {
+          window.fbq('track', 'Lead', { currency: 'BRL', value: 1.0 });
+        }
+      })
+      .catch(function () {
+        /* rede falhou: não confirmamos nem travamos, para o lead poder tentar */
+        submitBtn.disabled = false;
+        fail('Não conseguimos enviar agora. Verifique sua conexão e tente novamente.');
+      });
+  }
+
+  /* ---------- submit ---------- */
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    errorBox.textContent = '';
+
+    if (current === 'escolaridade') {
+      if (!answer('ensinoMedio')) {
+        fail('Escolha uma das opções para continuar.', form.querySelector('input[name="ensinoMedio"]'));
+        return;
+      }
+      showStep(answer('ensinoMedio') === 'sim' ? 'experiencia' : 'eja');
+      return;
+    }
+
+    if (current === 'eja') {
+      if (!answer('eja')) {
+        fail('Escolha uma das opções para continuar.', form.querySelector('input[name="eja"]'));
+        return;
+      }
+      if (answer('eja') === 'nao') {
+        finish({
+          title: 'Tudo bem.',
+          text: 'Quando você decidir concluir o Ensino Médio, estaremos aqui para orientar seu próximo passo.'
+        });
+        return;
+      }
+      showStep('experiencia');
+      return;
+    }
+
+    if (current === 'experiencia') {
+      if (!answer('experiencia')) {
+        fail('Escolha uma das opções para continuar.', form.querySelector('input[name="experiencia"]'));
+        return;
+      }
+      if (answer('experiencia') === 'nao') {
+        finish({
+          title: 'Obrigado por responder.',
+          text: 'Neste momento, a certificação por competência exige experiência na área. Você pode voltar quando estiver pronto para avançar.'
+        });
+        return;
+      }
+      showStep('contato');
+      return;
+    }
+
+    /* contato */
+    var nomeEl = document.getElementById('nome');
+    var nome = nomeEl.value.trim().replace(/\s+/g, ' ');
+    var telDigits = phone.value.replace(/\D/g, '');
+    if (nome.length < 3) { fail('Informe seu nome completo.', nomeEl); return; }
+    if (telDigits.length < 10 || telDigits.length > 11) { fail('Informe um WhatsApp válido, com DDD.', phone); return; }
+
+    /* trava no servidor: mesmo WhatsApp não inicia duas vezes */
+    submitBtn.disabled = true;
+    submitBtn.firstChild.nodeValue = 'Verificando ';
+    serverCheck(telDigits).then(function (found) {
+      submitBtn.disabled = false;
+      submitBtn.firstChild.nodeValue = 'Enviar pré-avaliação ';
+
+      if (found) {
+        saveLock({
+          locked: true,
+          stage: 'duplicate-server',
+          ref: found.ref || '',
+          started_at: new Date().toISOString()
+        });
+        applyLock(lock);
+        return;
+      }
+      submitLead(nome, phone.value.trim());
+    });
+  });
+
+  /* ---------- links de área: pré-seleciona o interesse ---------- */
+  var areaLinks = document.querySelectorAll('[data-area]');
+  for (var i = 0; i < areaLinks.length; i++) {
+    areaLinks[i].addEventListener('click', function () {
+      pendingArea = this.getAttribute('data-area');
+      intro.textContent = 'Área de interesse: ' + pendingArea + '. Três perguntas rápidas e você recebe o diagnóstico pelo WhatsApp.';
+    });
+  }
+
+  /* ---------- dialogs ---------- */
+  function wireDialog(selector, openers) {
+    var dlg = document.querySelector(selector);
+    if (!dlg || typeof dlg.showModal !== 'function') return;
+    var trigger = null;
+    openers.forEach(function (sel) {
+      var nodes = document.querySelectorAll(sel);
+      for (var j = 0; j < nodes.length; j++) {
+        nodes[j].addEventListener('click', function (e) {
+          e.preventDefault();
+          trigger = this;
+          dlg.showModal();
+        });
+      }
+    });
+    var closers = dlg.querySelectorAll('[data-close-dialog]');
+    for (var k = 0; k < closers.length; k++) {
+      closers[k].addEventListener('click', function () { dlg.close(); });
+    }
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', function () { if (trigger) trigger.focus(); });
+  }
+
+  wireDialog('#privacyDialog', ['[data-open-privacy]']);
+  wireDialog('#contactDialog', ['[data-open-contact]']);
+  /* link dentro do dialog: fecha e vai para a âncora */
+  document.addEventListener('click', function (event) {
+    var go = event.target.closest ? event.target.closest('[data-close-and-go]') : null;
+    if (!go) return;
+    var open = document.querySelector('dialog[open]');
+    if (open) open.close();
+  });
+  document.addEventListener('click', function (event) {
+    var a = event.target.closest ? event.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if (!id) return;
+    var target = document.getElementById(id);
+    if (!target) return;
+    event.preventDefault();
+    var top = target.getBoundingClientRect().top + window.pageYOffset - 72;
+    window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' });
+    if (history.replaceState) history.replaceState(null, '', '#' + id);
+    target.setAttribute('tabindex', '-1');
+    setTimeout(function () { target.focus({ preventScroll: true }); }, 420);
+  });
+})();
+</script>
+</body>
+</html>
