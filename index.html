@@ -1231,8 +1231,20 @@ dialog::backdrop{background:rgba(9,32,24,.55)}
     return item ? item.slice(name.length + 1) : '';
   }
 
+  var leadId;
+
+  function confirmedLead(data) {
+    return data && data.ok === true && Number(data.row) > 1;
+  }
+
+  function confirmReceipt(data) {
+    if (confirmedLead(data) || (data && data.code === 'duplicate')) return data;
+    return fetch(SHEETS_WEBHOOK_URL + '?receipt_id=' + encodeURIComponent(leadId), { cache: 'no-store' })
+      .then(function (response) { return response.ok ? response.json() : null; });
+  }
+
   function submitLead(nameValue, phoneValue) {
-    var leadId = makeLeadId();
+    leadId = leadId || makeLeadId();
     var params = new URLSearchParams({
       id: leadId,
       created_time: new Date().toISOString(),
@@ -1279,6 +1291,8 @@ dialog::backdrop{background:rgba(9,32,24,.55)}
       keepalive: true
     })
       .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; })
+      .then(confirmReceipt)
       .then(function (data) {
         submitBtn.disabled = false;
 
@@ -1294,7 +1308,7 @@ dialog::backdrop{background:rgba(9,32,24,.55)}
           return;
         }
 
-        if (!data || data.ok !== true || !(Number(data.cells) > 0)) {
+        if (!confirmedLead(data)) {
           fail('Não conseguimos confirmar o cadastro. Tente novamente.');
           return;
         }
