@@ -1057,17 +1057,10 @@ dialog::backdrop{background:rgba(9,32,24,.55)}
           (o navegador não tem acesso ao IP do visitante);
        3. bloqueio do botão e do campo para o envio não ser refeito.
      ============================================================ */
-  // Link temporário de QA. O servidor continua a validar cada ID normalmente.
-  var formTestSession = window.location.hash === '#teste-3cd4bc6a8bf34a8fb9f42ca569b6abfa' &&
-    Date.now() < 1795927516958;
-  if (formTestSession) {
-    history.replaceState(history.state, '', '#eligibilidade');
-  }
   var LOCK_KEY = 'ntec_preavaliacao_v1';
   var lock = null;
 
   function readLock() {
-    if (formTestSession) return null;
     try {
       var raw = window.localStorage.getItem(LOCK_KEY);
       return raw ? JSON.parse(raw) : null;
@@ -1076,7 +1069,6 @@ dialog::backdrop{background:rgba(9,32,24,.55)}
 
   function saveLock(data) {
     lock = data;
-    if (formTestSession) return;
     try { window.localStorage.setItem(LOCK_KEY, JSON.stringify(data)); } catch (e) { /* modo privado */ }
   }
 
