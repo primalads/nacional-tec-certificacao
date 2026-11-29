@@ -1224,9 +1224,17 @@ dialog::backdrop{background:rgba(9,32,24,.55)}
     return 'google-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10);
   }
 
+  function readMetaCookie(name) {
+    var item = document.cookie.split('; ').find(function (cookie) {
+      return cookie.indexOf(name + '=') === 0;
+    });
+    return item ? item.slice(name.length + 1) : '';
+  }
+
   function submitLead(nameValue, phoneValue) {
+    var leadId = makeLeadId();
     var params = new URLSearchParams({
-      id: makeLeadId(),
+      id: leadId,
       created_time: new Date().toISOString(),
       ad_id: '',
       ad_name: 'LP Google Ads',
@@ -1242,6 +1250,9 @@ dialog::backdrop{background:rgba(9,32,24,.55)}
       is_organic: (gclid || fbclid) ? 'false' : 'true',
       platform: 'ig',
       fbclid: fbclid,
+      meta_fbp: readMetaCookie('_fbp'),
+      meta_fbc: readMetaCookie('_fbc'),
+      meta_user_agent: navigator.userAgent,
       'já_concluiu_o_ensino_médio?': answer('ensinoMedio'),
       'conclua_o_eja_e_comece_seu_curso_técnico_em_seguida._tem_interesse?': answer('eja'),
       'tem_experiência_na_sua_área?': answer('experiencia'),
@@ -1283,6 +1294,11 @@ dialog::backdrop{background:rgba(9,32,24,.55)}
           return;
         }
 
+        if (!data || data.ok !== true || !(Number(data.cells) > 0)) {
+          fail('Não conseguimos confirmar o cadastro. Tente novamente.');
+          return;
+        }
+
         saveLock({
           locked: true,
           stage: 'submitted',
@@ -1305,7 +1321,7 @@ dialog::backdrop{background:rgba(9,32,24,.55)}
            que antes rodava a conversão do Google, agora no estado de
            obrigado. Duplicata e erro de rede não contam como Lead. */
         if (typeof window.fbq === 'function') {
-          window.fbq('track', 'Lead', { currency: 'BRL', value: 1.0 });
+          window.fbq('track', 'Lead', { currency: 'BRL', value: 1.0 }, { eventID: leadId });
         }
       })
       .catch(function () {
