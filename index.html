@@ -51,20 +51,6 @@ src="https://www.facebook.com/tr?id=2188940728384368&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
 
-<!-- Evento Lead: disparado no mesmo ponto em que antes rodava a conversão do Google,
-     ou seja, quando o formulário é enviado e o lead é confirmado na planilha. -->
-<script>
-  function lead_report_conversion(url) {
-    var callback = function () { if (typeof(url) !== 'undefined') window.location = url; };
-    if (typeof window.fbq === 'function') {
-      window.fbq('track', 'Lead', { currency: 'BRL', value: 1.0 }, { eventCallback: callback });
-    } else if (typeof(url) !== 'undefined') {
-      window.location = url;
-    }
-    return false;
-  }
-</script>
-
 <style>
 /* ============================================================
    Nacional Tec — single page
@@ -1195,6 +1181,9 @@ dialog::backdrop{background:rgba(9,32,24,.55)}
     resultTitle.textContent = opts.title;
     resultText.textContent = opts.text;
     resultBox.classList.add('is-visible');
+    if (window.location.hash !== '#eligibilidade' && history.replaceState) {
+      history.replaceState(history.state, '', '#eligibilidade');
+    }
     resultBox.focus({ preventScroll: true });
     var top = Math.max(card.getBoundingClientRect().top + window.pageYOffset - 80, 0);
     if (Math.abs(window.pageYOffset - top) > 16) window.scrollTo({ top: top, behavior: 'smooth' });
@@ -1348,6 +1337,7 @@ dialog::backdrop{background:rgba(9,32,24,.55)}
   /* ---------- submit ---------- */
   form.addEventListener('submit', function (event) {
     event.preventDefault();
+    if (submitBtn.disabled || card.classList.contains('is-done')) return;
     errorBox.textContent = '';
 
     if (current === 'escolaridade') {
