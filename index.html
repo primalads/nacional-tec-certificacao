@@ -544,7 +544,7 @@ dialog::backdrop{background:rgba(9,32,24,.55)}
         <p class="eyebrow">Certificação por competência</p>
         <h1 id="hero-title">Sua experiência já vale um <em>diploma técnico</em>.</h1>
         <p class="hero__lead">Formalize sua experiência profissional com a certificação técnica por competência em um processo 100% online.</p>
-        <p class="hero__note"><strong>Para a certificação:</strong> Ensino Médio concluído e pelo menos 2 anos de experiência comprovável na área.<br>Se você ainda precisa concluir o Ensino Médio, podemos orientar sobre o EJA.</p>
+        <p class="hero__note"><strong>Para a certificação:</strong> Ensino Médio concluído e mais de 2 anos de experiência comprovável na área.<br>Se você ainda precisa concluir o Ensino Médio, podemos orientar sobre o EJA.</p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="#eligibilidade">Quero verificar meu perfil <span class="btn__arrow" aria-hidden="true">→</span></a>
           <a class="link-quiet" href="#como-funciona">Entenda como funciona</a>
@@ -555,7 +555,7 @@ dialog::backdrop{background:rgba(9,32,24,.55)}
         <div class="hero__plate" aria-hidden="true"></div>
         <div class="hero__frame">
           <img src="hero-eletrotecnica.webp" width="760" height="950"
-               alt="Técnica em eletrotécnica de capacete, óculos de proteção e luvas, conferindo um quadro elétrico com um tablet na mão."
+               alt="Profissional com equipamento de proteção confere um painel usando um tablet."
                fetchpriority="high" decoding="async">
         </div>
         <p class="hero__caption"><span>Experiência prática</span><span>Processo 100% online</span></p>
@@ -600,41 +600,47 @@ dialog::backdrop{background:rgba(9,32,24,.55)}
 
       <div class="form-card" id="formCard">
         <p class="form-card__title">Verifique seu perfil para a certificação</p>
-        <p class="form-card__sub" id="formIntro">Responda sobre sua escolaridade e experiência para receber orientação pelo WhatsApp.</p>
+        <p class="form-card__sub" id="formIntro">Responda às perguntas para verificar seu perfil. Ao concluir, um consultor vai orientar você pelo WhatsApp sobre as opções, valores e a próxima turma.</p>
 
-        <div class="progress" role="progressbar" aria-labelledby="stepLabel" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" id="progressWrap">
-          <span id="progressBar" style="width:33.33%"></span>
+        <div class="progress" role="progressbar" aria-labelledby="stepLabel" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" id="progressWrap">
+          <span id="progressBar" style="width:25%"></span>
         </div>
-        <p class="step-label" id="stepLabel">Etapa 1 de 3</p>
+        <p class="step-label" id="stepLabel">Etapa 1 de 4</p>
 
         <form id="qualificationForm" novalidate>
           <!-- P1 -->
           <fieldset class="question is-active" data-step="escolaridade">
-            <legend tabindex="-1">Você já concluiu o Ensino Médio?</legend>
+            <legend tabindex="-1">Já concluiu o Ensino Médio?</legend>
             <p class="question__hint">Essa informação ajuda a indicar o caminho correto para sua formação.</p>
             <div class="choices">
-              <label class="choice"><input type="radio" name="ensinoMedio" value="sim" required><span>Sim, já concluí</span></label>
+              <label class="choice"><input type="radio" name="ensinoMedio" value="sim" required><span>Sim</span></label>
               <label class="choice"><input type="radio" name="ensinoMedio" value="nao"><span>Ainda não</span></label>
             </div>
           </fieldset>
 
           <!-- P2 (condicional, mesmo fluxo da página atual) -->
           <fieldset class="question" data-step="eja">
-            <legend tabindex="-1">Conclua o EJA e comece seu Curso Técnico em seguida. Tem interesse?</legend>
+            <legend tabindex="-1">Sem problema! Temos uma solução para você: primeiro você conclui o ensino médio pelo EJA 100% online e depois entra no técnico. Quer conhecer o EJA?</legend>
             <p class="question__hint">O EJA pode ser o primeiro passo para você continuar sua jornada de formação.</p>
             <div class="choices">
-              <label class="choice"><input type="radio" name="eja" value="sim"><span>Sim, tenho interesse</span></label>
-              <label class="choice"><input type="radio" name="eja" value="nao"><span>Não tenho interesse</span></label>
+              <label class="choice"><input type="radio" name="eja" value="sim"><span>Sim</span></label>
+              <label class="choice"><input type="radio" name="eja" value="nao"><span>Não</span></label>
             </div>
           </fieldset>
 
-          <!-- P3 -->
-          <fieldset class="question" data-step="experiencia">
-            <legend tabindex="-1">Você tem experiência na sua área?</legend>
-            <p class="question__hint">Conte com orientação para entender se o seu histórico pode ser aproveitado no processo.</p>
+          <fieldset class="question" data-step="investimento">
+            <legend tabindex="-1">Você tem essa disponibilidade de investimento para começar nos próximos 3 meses?</legend>
             <div class="choices">
-              <label class="choice"><input type="radio" name="experiencia" value="sim"><span>Sim, tenho experiência</span></label>
-              <label class="choice"><input type="radio" name="experiencia" value="nao"><span>Ainda não</span></label>
+              <label class="choice"><input type="radio" name="investimento" value="sim_"><span>Sim, tenho</span></label>
+              <label class="choice"><input type="radio" name="investimento" value="nao"><span>Agora não consigo</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="question" data-step="experiencia">
+            <legend tabindex="-1">Há quanto tempo você tem de experiência na área?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="experiencia" value="mais_de_2_anos"><span>Mais de 2 anos</span></label>
+              <label class="choice"><input type="radio" name="experiencia" value="menos_de_2_anos"><span>Menos de 2 anos</span></label>
             </div>
           </fieldset>
 
@@ -650,7 +656,7 @@ dialog::backdrop{background:rgba(9,32,24,.55)}
               <div class="field">
                 <label for="telefone">WhatsApp</label>
                 <input type="tel" id="telefone" name="telefone" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000" required>
-                <span class="field__hint">Com DDD. Usamos apenas para o contato do atendimento.</span>
+                <span class="field__hint">Informe o DDD. Você pode incluir +55.</span>
               </div>
             </div>
           </fieldset>
@@ -680,7 +686,7 @@ dialog::backdrop{background:rgba(9,32,24,.55)}
             Pré-avaliação já iniciada
           </p>
           <h3>Já temos o seu contato.</h3>
-          <p id="lockedIntro">Não é preciso responder de novo. Nossa equipe segue com o atendimento pelo WhatsApp que você informou.</p>
+          <p id="lockedIntro">Já recebemos seu contato! Nossa equipe já está cuidando do seu atendimento.</p>
           <ul class="locked__steps">
             <li>
               <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10.5l4.2 4.2L17 5.5"/></svg>
@@ -736,54 +742,54 @@ dialog::backdrop{background:rgba(9,32,24,.55)}
       <div class="areas__head">
         <div class="section-head">
           <p class="eyebrow">São mais de 60 cursos</p>
-          <h2 class="h2" id="areas-title">Áreas de curso</h2>
+          <h2 class="h2" id="areas-title">Orientação para o seu perfil</h2>
         </div>
-        <p class="lead">Já trabalha em uma destas áreas? Selecione o card correspondente para iniciar a pré-avaliação com sua área de interesse.</p>
+        <p class="lead">Veja o que você pode esclarecer com a equipe durante a pré-avaliação.</p>
       </div>
 
       <div class="area-grid">
-        <a class="area" href="#eligibilidade" data-area="Enfermagem">
+        <a class="area" href="#eligibilidade">
           <img src="area-enfermagem.webp" width="220" height="220" loading="lazy" decoding="async"
-               alt="Profissional de enfermagem medindo sinais em monitor ao lado do leito.">
+               alt="Profissional acompanha informações em uma tela.">
           <div class="area__body">
-            <h3>Enfermagem</h3>
-            <p>Para quem já atua em cuidado, assistência e rotinas de saúde.</p>
+            <h3>Seu próximo passo</h3>
+            <p>Conheça as opções de formação e tire dúvidas sobre como começar.</p>
             <span class="area__go">Ver meu perfil <span aria-hidden="true">→</span></span>
           </div>
         </a>
 
-        <a class="area" href="#eligibilidade" data-area="Eletrotécnica">
+        <a class="area" href="#eligibilidade">
           <img src="area-eletrotecnica.webp" width="220" height="220" loading="lazy" decoding="async"
-               alt="Eletricista com capacete e luvas verificando quadro de distribuição elétrica com tablet.">
+               alt="Profissional confere um painel com um tablet.">
           <div class="area__body">
-            <h3>Eletrotécnica</h3>
-            <p>Para quem trabalha com instalações, painéis e manutenção elétrica.</p>
+            <h3>Experiência profissional</h3>
+            <p>Entenda como apresentar os comprovantes da sua experiência.</p>
             <span class="area__go">Ver meu perfil <span aria-hidden="true">→</span></span>
           </div>
         </a>
 
-        <a class="area" href="#eligibilidade" data-area="Mecânica">
+        <a class="area" href="#eligibilidade">
           <img src="area-mecanica.webp" width="220" height="220" loading="lazy" decoding="async"
-               alt="Dois técnicos ajustando um conjunto mecânico em bancada de manutenção industrial.">
+               alt="Dois profissionais trabalham juntos em uma bancada.">
           <div class="area__body">
-            <h3>Mecânica</h3>
-            <p>Para quem atua em manutenção, montagem e processos industriais.</p>
+            <h3>Documentação</h3>
+            <p>Descubra quais documentos você precisa apresentar para a análise.</p>
             <span class="area__go">Ver meu perfil <span aria-hidden="true">→</span></span>
           </div>
         </a>
 
-        <a class="area" href="#eligibilidade" data-area="Segurança do Trabalho">
+        <a class="area" href="#eligibilidade">
           <img src="area-seguranca.webp" width="220" height="220" loading="lazy" decoding="async"
-               alt="Trabalhador com capacete de segurança e colete refletivo em canteiro de obras.">
+               alt="Profissional com capacete usa um tablet no local de trabalho.">
           <div class="area__body">
-            <h3>Segurança do Trabalho</h3>
-            <p>Para quem acompanha prevenção, normas e rotinas de segurança.</p>
+            <h3>Etapas da avaliação</h3>
+            <p>Receba orientação sobre a avaliação e o que acontece depois.</p>
             <span class="area__go">Ver meu perfil <span aria-hidden="true">→</span></span>
           </div>
         </a>
       </div>
 
-      <p class="areas__foot">Trabalha em outra área? Verifique seu perfil e consulte as opções de cursos no atendimento.</p>
+      <p class="areas__foot">Consulte as opções de cursos e as próximas turmas durante o atendimento.</p>
     </div>
   </section>
 
@@ -909,7 +915,7 @@ dialog::backdrop{background:rgba(9,32,24,.55)}
   </div>
   <div class="dialog__body">
     <h3>Quais dados coletamos</h3>
-    <p>Nome completo, número de WhatsApp e as respostas da pré-avaliação (Ensino Médio concluído, interesse em EJA e experiência na área).</p>
+    <p>Nome completo, WhatsApp e as respostas da pré-avaliação sobre escolaridade, interesse em EJA, investimento e experiência.</p>
 
     <h3>Para que usamos</h3>
     <ul>
@@ -1038,106 +1044,63 @@ dialog::backdrop{background:rgba(9,32,24,.55)}
   var resultBox = document.getElementById('formResult');
   var resultTitle = document.getElementById('resultTitle');
   var resultText = document.getElementById('resultText');
-  var intro = document.getElementById('formIntro');
   var lockedBox = document.getElementById('formLocked');
-  var lockedRef = document.getElementById('lockedRef');
-  var lockedIntro = document.getElementById('lockedIntro');
-
-  var pendingArea = '';
-
-  function $(sel, root) { return (root || document).querySelector(sel); }
-
-  /* ============================================================
-     TRAVA DA PRÉ-AVALIAÇÃO
-     Uma vez que o lead avança além da primeira pergunta (ou envia
-     o formulário), ele não pode repetir o processo. Três camadas:
-       1. marca no navegador (localStorage) — pega o refresh e o
-          "responder de novo" imediatamente;
-       2. trava por identificação no servidor (Apps Script) — pega
-          outro navegador/aba anônima com o mesmo WhatsApp
-          (o navegador não tem acesso ao IP do visitante);
-       3. bloqueio do botão e do campo para o envio não ser refeito.
-     ============================================================ */
-  var LOCK_KEY = 'ntec_preavaliacao_v1';
-  var lock = null;
-
-  function readLock() {
+  var started = false;
+  function startForm() {
+    if (started) return;
+    started = true;
     try {
-      var raw = window.localStorage.getItem(LOCK_KEY);
-      return raw ? JSON.parse(raw) : null;
-    } catch (e) { return null; }
+      if (sessionStorage.getItem('ntec_form_start')) return;
+      sessionStorage.setItem('ntec_form_start', '1');
+    } catch (err) { /* A memória da aba ainda evita um segundo disparo. */ }
+    if (typeof window.fbq === 'function') window.fbq('trackCustom', 'FormStart');
   }
 
-  function saveLock(data) {
-    lock = data;
-    try { window.localStorage.setItem(LOCK_KEY, JSON.stringify(data)); } catch (e) { /* modo privado */ }
-  }
-
-  /** Mostra o estado bloqueado no lugar do formulário. */
-  function applyLock(data) {
+  function applyLock() {
     card.classList.add('is-done', 'is-locked');
     lockedBox.hidden = false;
     resultBox.classList.remove('is-visible');
-
-    if (data && data.stage === 'step-2') {
-      lockedIntro.textContent = 'Você já começou a responder. O atendimento continua pelo WhatsApp que você informar — não é preciso recomeçar.';
-    }
-
-    if (data && data.ref) {
-      lockedRef.hidden = false;
-      lockedRef.textContent = 'Protocolo ' + data.ref;
-    }
-    announce.textContent = 'Pré-avaliação já iniciada neste navegador. O atendimento continua pelo WhatsApp informado.';
+    lockedBox.setAttribute('tabindex', '-1');
+    lockedBox.focus({ preventScroll: true });
+    announce.textContent = 'Já recebemos seu contato!';
+    scrollToCard();
   }
-
-  /* trava já existente ao carregar a página */
-  lock = readLock();
-  if (lock && lock.locked) applyLock(lock);
 
   function answer(name) {
     var el = form.querySelector('input[name="' + name + '"]:checked');
     return el ? el.value : '';
   }
 
-  /** Verifica no servidor se aquele WhatsApp já iniciou o processo. */
-  function serverCheck(telDigits) {
-    var url = SHEETS_WEBHOOK_URL + '?check_phone=' + encodeURIComponent(telDigits);
-    var ctrl = ('AbortController' in window) ? new AbortController() : null;
-    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 6000) : null;
-
-    return fetch(url, ctrl ? { signal: ctrl.signal } : {})
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (data) {
-        if (timer) clearTimeout(timer);
-        return data && data.exists ? data : null;
-      })
-      .catch(function () {
-        if (timer) clearTimeout(timer);
-        return null; /* falha de rede não pode travar o lead */
-      });
+  function normalizeWhatsApp(raw) {
+    var digits = String(raw || '').replace(/\D/g, '');
+    if ((digits.length === 12 || digits.length === 13) && digits.indexOf('55') === 0) {
+      digits = digits.slice(2);
+    }
+    return /^[1-9][0-9](?:9[1-9][0-9]{7}|[2-9][0-9]{7})$/.test(digits) ? '55' + digits : '';
   }
 
-  /* ---------- passos (mesmo fluxo da página atual) ---------- */
+  function serverCheck(whatsapp) {
+    var url = SHEETS_WEBHOOK_URL + '?check_phone=' + encodeURIComponent(whatsapp);
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 6000) : null;
+    return fetch(url, ctrl ? { signal: ctrl.signal, cache: 'no-store' } : { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data || data.ok !== true || typeof data.exists !== 'boolean') throw new Error('Checagem indisponível');
+        return data;
+      })
+      .finally(function () { if (timer) clearTimeout(timer); });
+  }
+
   function flowSteps() {
-    var steps = ['escolaridade'];
-    if (answer('ensinoMedio') === 'nao') steps.push('eja');
-    steps.push('experiencia', 'contato');
-    return steps;
+    return answer('ensinoMedio') === 'nao'
+      ? ['escolaridade', 'eja', 'contato']
+      : ['escolaridade', 'investimento', 'experiencia', 'contato'];
   }
 
   var current = 'escolaridade';
 
   function showStep(name) {
-    /* assim que o lead responde a primeira pergunta e avança,
-       o processo conta como iniciado e fica travado */
-    if (name !== 'escolaridade' && !(lock && lock.locked)) {
-      saveLock({
-        locked: true,
-        stage: 'step-2',
-        started_at: new Date().toISOString()
-      });
-    }
-
     current = name;
     var steps = flowSteps();
     var panels = form.querySelectorAll('.question');
@@ -1170,14 +1133,6 @@ dialog::backdrop{background:rgba(9,32,24,.55)}
   }
 
   function finish(opts) {
-    /* encerrou o fluxo: trava permanente, igual para os dois caminhos */
-    saveLock({
-      locked: true,
-      stage: opts.stage || 'finished',
-      ref: (lock && lock.ref) || '',
-      started_at: (lock && lock.started_at) || new Date().toISOString()
-    });
-
     card.classList.add('is-done');
     resultTitle.textContent = opts.title;
     resultText.textContent = opts.text;
@@ -1193,12 +1148,22 @@ dialog::backdrop{background:rgba(9,32,24,.55)}
   /* ---------- máscara de telefone ---------- */
   var phone = document.getElementById('telefone');
   phone.addEventListener('input', function () {
-    var d = this.value.replace(/\D/g, '').slice(0, 11);
-    var out = d;
-    if (d.length > 2 && d.length <= 6) out = '(' + d.slice(0, 2) + ') ' + d.slice(2);
-    else if (d.length > 6 && d.length <= 10) out = '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
-    else if (d.length > 10) out = '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
-    this.value = out;
+    var raw = this.value.trimStart();
+    var digits = raw.replace(/\D/g, '');
+    if (raw.startsWith('+') && digits.length < 2) {
+      this.value = '+' + digits;
+      return;
+    }
+    var withCountry = digits.startsWith('55') && (raw.startsWith('+') || digits.length > 11);
+    var national = (withCountry ? digits.slice(2) : digits).slice(0, 11);
+    var prefix = withCountry ? '+55 ' : '';
+    if (national.length <= 2) {
+      this.value = prefix + national;
+      return;
+    }
+    var breakAt = national.length > 10 ? 7 : 6;
+    this.value = prefix + '(' + national.slice(0, 2) + ') ' + national.slice(2, breakAt) +
+      (national.length > breakAt ? '-' + national.slice(breakAt) : '');
   });
 
   /* ---------- envio ---------- */
@@ -1235,8 +1200,11 @@ dialog::backdrop{background:rgba(9,32,24,.55)}
 
   function submitLead(nameValue, phoneValue) {
     leadId = leadId || makeLeadId();
+    var course = answer('eja') === 'sim' ? 'eja' : 'tecnico';
     var params = new URLSearchParams({
       id: leadId,
+      event_id: leadId,
+      curso_interesse: course,
       created_time: new Date().toISOString(),
       ad_id: '',
       ad_name: 'LP Meta Ads',
@@ -1256,13 +1224,16 @@ dialog::backdrop{background:rgba(9,32,24,.55)}
       meta_fbc: readMetaCookie('_fbc'),
       meta_user_agent: navigator.userAgent,
       'já_concluiu_o_ensino_médio?': answer('ensinoMedio'),
-      'conclua_o_eja_e_comece_seu_curso_técnico_em_seguida._tem_interesse?': answer('eja'),
-      'tem_experiência_na_sua_área?': answer('experiencia'),
-      area_interesse: pendingArea,
+      'sem_problema!_temos_uma_solução_para_você:_primeiro_você_conclui_o_ensino_médio_pelo_eja_100%_online_e_depois_entra_no_técnico._quer_conhecer_o_eja?': answer('eja'),
+      'você_tem_essa_disponibilidade_de_investimento_para_começar_nos_próximos_3_meses?': answer('investimento'),
+      'há_quanto_tempo_você_tem_de_experiência_na_área?': answer('experiencia'),
       gclid: gclid,
       utm_source: utmSource,
       utm_medium: utmMedium,
       utm_campaign: utmCampaign,
+      utm_id: (qs.get('utm_id') || '').trim(),
+      utm_content: (qs.get('utm_content') || '').trim(),
+      utm_term: (qs.get('utm_term') || '').trim(),
       nome_completo: nameValue,
       telefone: phoneValue,
       lead_status: 'CREATED',
@@ -1286,15 +1257,8 @@ dialog::backdrop{background:rgba(9,32,24,.55)}
       .then(function (data) {
         submitBtn.disabled = false;
 
-        /* servidor recusou: já existe lead com esse WhatsApp */
         if (data && data.code === 'duplicate') {
-          saveLock({
-            locked: true,
-            stage: 'duplicate',
-            ref: data.ref || '',
-            started_at: (lock && lock.started_at) || new Date().toISOString()
-          });
-          applyLock(lock);
+          applyLock();
           return;
         }
 
@@ -1303,29 +1267,16 @@ dialog::backdrop{background:rgba(9,32,24,.55)}
           return;
         }
 
-        saveLock({
-          locked: true,
-          stage: 'submitted',
-          ref: (data && data.ref) || '',
-          started_at: (lock && lock.started_at) || new Date().toISOString()
-        });
-
         finish({
-          title: 'Cadastro recebido.',
-          text: 'Em breve entraremos em contato pelo número informado para orientar você.',
-          stage: 'submitted'
+          title: 'Recebemos suas respostas, ' + nameValue.split(' ')[0] + '!',
+          text: course === 'eja'
+            ? 'Um consultor vai chamar você no WhatsApp informado para orientar sobre o EJA, as condições e as próximas turmas. Fique de olho nas mensagens.'
+            : 'Você tem perfil para seguir na pré-avaliação do curso técnico. Um consultor vai chamar você no WhatsApp informado com os cursos disponíveis, valores e próxima turma. Fique de olho nas mensagens.'
         });
-        if (data && data.ref) {
-          lockedRef.hidden = false;
-          lockedRef.textContent = 'Protocolo ' + data.ref;
-        }
 
-        /* Meta Pixel — evento Lead.
-           Dispara só quando o lead foi realmente gravado: mesmo ponto em
-           que antes rodava a conversão do Google, agora no estado de
-           obrigado. Duplicata e erro de rede não contam como Lead. */
         if (typeof window.fbq === 'function') {
           window.fbq('track', 'Lead', { currency: 'BRL', value: 1.0 }, { eventID: leadId });
+          window.fbq('track', 'CompleteRegistration', { curso: course }, { eventID: leadId });
         }
       })
       .catch(function () {
@@ -1335,89 +1286,63 @@ dialog::backdrop{background:rgba(9,32,24,.55)}
       });
   }
 
-  /* ---------- submit ---------- */
+  var questionSteps = {
+    escolaridade: { field: 'ensinoMedio', sim: 'investimento', nao: 'eja' },
+    eja: { field: 'eja', sim: 'contato' },
+    investimento: { field: 'investimento', sim_: 'experiencia' },
+    experiencia: { field: 'experiencia', mais_de_2_anos: 'contato' }
+  };
+
+  form.addEventListener('change', function (event) {
+    if (event.target.name === 'ensinoMedio') startForm();
+  });
+
   form.addEventListener('submit', function (event) {
     event.preventDefault();
     if (submitBtn.disabled || card.classList.contains('is-done')) return;
     errorBox.textContent = '';
 
-    if (current === 'escolaridade') {
-      if (!answer('ensinoMedio')) {
-        fail('Escolha uma das opções para continuar.', form.querySelector('input[name="ensinoMedio"]'));
+    var step = questionSteps[current];
+    if (step) {
+      var response = answer(step.field);
+      if (!response) {
+        fail('Escolha uma das opções para continuar.', form.querySelector('input[name="' + step.field + '"]'));
         return;
       }
-      showStep(answer('ensinoMedio') === 'sim' ? 'experiencia' : 'eja');
-      return;
-    }
-
-    if (current === 'eja') {
-      if (!answer('eja')) {
-        fail('Escolha uma das opções para continuar.', form.querySelector('input[name="eja"]'));
-        return;
-      }
-      if (answer('eja') === 'nao') {
+      if (current === 'escolaridade') startForm();
+      var next = step[response];
+      if (next) {
+        showStep(next);
+      } else {
         finish({
-          title: 'Tudo bem.',
-          text: 'Quando você decidir concluir o Ensino Médio, estaremos aqui para orientar seu próximo passo.'
+          title: 'Sem problemas!',
+          text: 'Quando for o momento certo, você pode voltar e verificar seu perfil. Obrigado pela atenção!'
         });
-        return;
       }
-      showStep('experiencia');
       return;
     }
 
-    if (current === 'experiencia') {
-      if (!answer('experiencia')) {
-        fail('Escolha uma das opções para continuar.', form.querySelector('input[name="experiencia"]'));
-        return;
-      }
-      if (answer('experiencia') === 'nao') {
-        finish({
-          title: 'Obrigado por responder.',
-          text: 'Neste momento, a certificação por competência exige experiência na área. Você pode voltar quando estiver pronto para avançar.'
-        });
-        return;
-      }
-      showStep('contato');
-      return;
-    }
-
-    /* contato */
     var nomeEl = document.getElementById('nome');
     var nome = nomeEl.value.trim().replace(/\s+/g, ' ');
-    var telDigits = phone.value.replace(/\D/g, '');
+    var whatsapp = normalizeWhatsApp(phone.value);
     if (nome.length < 3) { fail('Informe seu nome completo.', nomeEl); return; }
-    if (telDigits.length < 10 || telDigits.length > 11) { fail('Informe um WhatsApp válido, com DDD.', phone); return; }
+    if (!whatsapp) { fail('Informe um WhatsApp brasileiro válido, com DDD.', phone); return; }
 
-    /* trava no servidor: mesmo WhatsApp não inicia duas vezes */
     submitBtn.disabled = true;
     submitBtn.firstChild.nodeValue = 'Verificando ';
-    serverCheck(telDigits).then(function (found) {
-      submitBtn.disabled = false;
+    serverCheck(whatsapp).then(function (found) {
       submitBtn.firstChild.nodeValue = 'Enviar pré-avaliação ';
-
-      if (found) {
-        saveLock({
-          locked: true,
-          stage: 'duplicate-server',
-          ref: found.ref || '',
-          started_at: new Date().toISOString()
-        });
-        applyLock(lock);
+      if (found.exists) {
+        applyLock();
         return;
       }
-      submitLead(nome, phone.value.trim());
+      submitLead(nome, whatsapp);
+    }).catch(function () {
+      submitBtn.disabled = false;
+      submitBtn.firstChild.nodeValue = 'Enviar pré-avaliação ';
+      fail('Não conseguimos verificar seu WhatsApp agora. Tente novamente.');
     });
   });
-
-  /* ---------- links de área: pré-seleciona o interesse ---------- */
-  var areaLinks = document.querySelectorAll('[data-area]');
-  for (var i = 0; i < areaLinks.length; i++) {
-    areaLinks[i].addEventListener('click', function () {
-      pendingArea = this.getAttribute('data-area');
-      intro.textContent = 'Área de interesse: ' + pendingArea + '. Três perguntas rápidas e você recebe o diagnóstico pelo WhatsApp.';
-    });
-  }
 
   /* ---------- dialogs ---------- */
   function wireDialog(selector, openers) {
