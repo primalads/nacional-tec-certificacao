@@ -1275,7 +1275,6 @@ dialog::backdrop{background:rgba(9,32,24,.55)}
         });
 
         if (typeof window.fbq === 'function') {
-          window.fbq('track', 'Lead', { currency: 'BRL', value: 1.0 }, { eventID: leadId });
           window.fbq('track', 'CompleteRegistration', { curso: course }, { eventID: leadId });
         }
       })
