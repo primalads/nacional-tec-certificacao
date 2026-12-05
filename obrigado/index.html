@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Obrigado | Nacional Tec</title>
+  <title>Pré-avaliação | Nacional Tec</title>
   <meta name="theme-color" content="#0f3f2d">
   <link rel="icon" href="../favicon.png" type="image/png">
   <style>
@@ -69,6 +69,17 @@
       letter-spacing: -.035em;
       text-wrap: balance;
     }
+    .requirement { margin: -.65rem 0 1.15rem; font-size: .9rem; color: #40594c; }
+    .contact-fields { display: grid; gap: .85rem; margin-bottom: 1rem; text-align: left; }
+    .contact-fields label { display: grid; gap: .3rem; font-weight: 650; }
+    .contact-fields input {
+      width: 100%; min-width: 0; min-height: 48px; padding: .65rem .75rem;
+      border: 1px solid var(--line); border-radius: 9px; font: inherit; background: white; color: var(--ink);
+    }
+    .form-status { margin: .85rem 0 0; color: var(--deep); }
+    .form-status:empty { display: none; }
+    .whatsapp-button { border: 0; }
+    .whatsapp-button:disabled { opacity: .65; cursor: wait; }
     .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
     .choice, .whatsapp-button {
       display: flex;
@@ -109,58 +120,56 @@
       </div>
       <form id="qualification-form" aria-label="Perguntas de pré-avaliação">
         <fieldset id="education-step">
-          <legend tabindex="-1">Você já concluiu o Ensino Médio (2º grau)?</legend>
+          <legend tabindex="-1" aria-describedby="education-note">Você já concluiu o Ensino Médio?</legend>
+          <p class="requirement" id="education-note">(2º Grau, é indispensável para conseguir o diploma.)</p>
           <div class="choices">
             <button class="choice" type="button" data-next="experience">Sim</button>
             <button class="choice" type="button" data-next="end">Ainda não</button>
           </div>
         </fieldset>
         <fieldset id="experience-step" hidden>
-          <legend tabindex="-1">Há quanto tempo você tem experiência na área?</legend>
+          <legend tabindex="-1" aria-describedby="experience-note">Há quanto tempo você tem experiência na área?</legend>
+          <p class="requirement" id="experience-note">(É indispensável para conseguir o diploma.)</p>
           <div class="choices">
             <button class="choice" type="button" data-next="contact">Mais de 2 anos</button>
             <button class="choice" type="button" data-next="end">Menos de 2 anos</button>
           </div>
         </fieldset>
+        <fieldset id="contact-step" aria-labelledby="contact-title" hidden disabled>
+          <legend id="contact-title" tabindex="-1">Preencha seus dados</legend>
+          <div class="contact-fields">
+            <label>Nome completo<input name="nome" autocomplete="name" maxlength="100" required></label>
+            <label>Telefone com WhatsApp<input name="telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(31) 99999-9999" maxlength="28" required></label>
+          </div>
+          <button class="whatsapp-button" type="submit">Enviar e falar no WhatsApp</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </fieldset>
       </form>
-      <section id="contact-step" aria-labelledby="confirmation-title" hidden>
-        <h1 id="confirmation-title" tabindex="-1">Obrigado pelo contato!</h1>
-        <a class="whatsapp-button" id="whatsapp-button" href="https://painel-leads-comparacao.mktprimalads.workers.dev/r/7073a725778048aeb4b7010f363fc6ad" target="_blank" rel="noopener">Falar agora no WhatsApp</a>
+      <section id="saved-step" aria-labelledby="confirmation-title" hidden>
+        <h1 id="confirmation-title" tabindex="-1">Cadastro recebido!</h1>
+        <p>Se o WhatsApp não abrir, use o botão abaixo para falar com o mesmo consultor.</p>
+        <a class="whatsapp-button" id="whatsapp-button" target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a>
       </section>
       <noscript><p>Ative o JavaScript para responder às perguntas.</p></noscript>
     </section>
     <p class="ended" id="qualification-ended" tabindex="-1" hidden>Obrigado pelo interesse.</p>
   </main>
   <script>
-(function (document) {
+(function (window, document) {
   const card = document.getElementById('qualification-card');
   const form = document.getElementById('qualification-form');
   const school = document.getElementById('education-step');
   const experience = document.getElementById('experience-step');
   const contact = document.getElementById('contact-step');
+  const saved = document.getElementById('saved-step');
   const ended = document.getElementById('qualification-ended');
+  const status = document.getElementById('form-status');
+  const submit = contact.querySelector('button');
+  const whatsapp = document.getElementById('whatsapp-button');
+  const nameField = form.elements.nome;
+  const phoneField = form.elements.telefone;
+  const endpoint = 'https://painel-leads-comparacao.mktprimalads.workers.dev/api/nacional/cadastro';
 
-  form.addEventListener('click', function (event) {
-    const choice = event.target.closest('button[data-next]');
-    if (!choice || choice.closest('fieldset').hidden || form.hidden) return;
-
-    if (choice.dataset.next === 'experience') {
-      school.hidden = true;
-      experience.hidden = false;
-      experience.querySelector('legend').focus();
-    } else if (choice.dataset.next === 'contact') {
-      form.hidden = true;
-      contact.hidden = false;
-      contact.querySelector('h1').focus();
-    } else {
-      card.hidden = true;
-      form.hidden = true;
-      ended.hidden = false;
-      ended.focus();
-    }
-  });
-})(document);
-(function (window, document) {
   const pixel = window.fbq = function () {
     if (pixel.callMethod) pixel.callMethod.apply(pixel, arguments);
     else pixel.queue.push(arguments);
@@ -171,15 +180,146 @@
   pixel.version = '2.0';
   pixel.queue = [];
   pixel('init', '2188940728384368');
-
-  document.getElementById('whatsapp-button').addEventListener('click', function () {
-    pixel('track', 'Contact');
-  });
-
   const script = document.createElement('script');
   script.async = true;
   script.src = 'https://connect.facebook.net/en_US/fbevents.js';
   document.head.appendChild(script);
+
+  function read(key) {
+    try { return sessionStorage.getItem('nacional-site-' + key); } catch { return null; }
+  }
+
+  function remember(key, value) {
+    try { sessionStorage.setItem('nacional-site-' + key, value); } catch {}
+  }
+
+  let busy = false;
+  let qualified = false;
+  let requestKey = read('request') || '';
+  let receipt;
+  const tracked = new Set();
+  function trackOnce(event, id) {
+    const key = event + '-' + id;
+    if (tracked.has(key) || read(key)) return;
+    tracked.add(key);
+    remember(key, '1');
+    try { pixel('track', event, {}, { eventID: id }); } catch {}
+  }
+
+  function validReceipt(data) {
+    return data?.ok === true && /^l:site-nacional-[0-9a-f]{64}$/.test(data.id || '') &&
+      /^[0-9a-f-]{36}$/i.test(data.eventId || '') && /^https:\/\/wa\.me\/55\d{10,11}$/.test(data.whatsapp || '');
+  }
+
+  function showReceipt(data) {
+    receipt = data;
+    form.hidden = true;
+    saved.hidden = false;
+    whatsapp.href = receipt.whatsapp;
+    saved.querySelector('h1').focus();
+  }
+
+  whatsapp.addEventListener('click', function () {
+    if (receipt) trackOnce('Contact', receipt.eventId);
+  });
+
+  try {
+    const previous = JSON.parse(read('receipt'));
+    if (validReceipt(previous)) showReceipt(previous);
+  } catch {}
+
+  form.addEventListener('click', function (event) {
+    const choice = event.target.closest('button[data-next]');
+    if (!choice || choice.closest('fieldset').hidden || form.hidden) return;
+    if (choice.dataset.next === 'experience') {
+      school.hidden = true;
+      experience.hidden = false;
+      experience.querySelector('legend').focus();
+    } else if (choice.dataset.next === 'contact') {
+      qualified = true;
+      experience.hidden = true;
+      contact.disabled = false;
+      contact.hidden = false;
+      contact.querySelector('legend').focus();
+    } else {
+      card.hidden = true;
+      form.hidden = true;
+      ended.hidden = false;
+      ended.focus();
+    }
+  });
+
+  function normalizedPhone(input) {
+    const digits = input.replace(/\D/g, '');
+    return digits.length === 10 || digits.length === 11 ? '55' + digits : digits;
+  }
+
+  form.addEventListener('submit', async function (event) {
+    event.preventDefault();
+    if (!qualified || busy || receipt) return;
+    const nome = nameField.value.normalize('NFC').replace(/\s+/g, ' ').trim();
+    const telefone = normalizedPhone(phoneField.value);
+    if (nome.length < 2 || !/^[\p{L}\p{M}][\p{L}\p{M} .’'-]*$/u.test(nome)) {
+      status.textContent = 'Confira o nome informado.';
+      nameField.focus();
+      return;
+    }
+    if (!/^55[1-9]\d(?:9\d{8}|[2-5]\d{7})$/.test(telefone)) {
+      status.textContent = 'Informe um telefone brasileiro válido com DDD.';
+      phoneField.focus();
+      return;
+    }
+
+    requestKey ||= crypto.randomUUID();
+    remember('request', requestKey);
+    busy = true;
+    submit.disabled = true;
+    status.textContent = 'Salvando seu cadastro…';
+    let tab;
+    try {
+      tab = window.open('', '_blank');
+      if (tab) {
+        tab.opener = null;
+        tab.document.title = 'Nacional Tec';
+        tab.document.body.textContent = 'Aguarde enquanto salvamos seu cadastro.';
+      }
+    } catch {}
+
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'omit',
+        body: JSON.stringify({ chave: requestKey, nome, telefone, ensino: 'sim', experiencia: 'mais_de_2_anos' }),
+        signal: AbortSignal.timeout(22000)
+      });
+      const data = await response.json();
+      if (!response.ok || !validReceipt(data)) {
+        if (tab && !tab.closed) tab.close();
+        status.textContent = data.codigo === 'chave_em_uso'
+          ? 'Use os mesmos dados do primeiro envio para recuperar seu cadastro.'
+          : data.codigo === 'dados_invalidos' ? 'Confira seu nome e telefone e tente novamente.'
+          : 'Ainda não foi possível confirmar o cadastro. Tente novamente com os mesmos dados.';
+        return;
+      }
+      remember('receipt', JSON.stringify(data));
+      showReceipt(data);
+      trackOnce('Lead', data.eventId);
+
+      if (tab && !tab.closed) {
+        try {
+          tab.location.replace(data.whatsapp);
+          trackOnce('Contact', data.eventId);
+        } catch {
+          tab.close();
+        }
+      }
+    } catch {
+      if (tab && !tab.closed) tab.close();
+      status.textContent = 'Ainda não foi possível confirmar o cadastro. Tente novamente com os mesmos dados.';
+    } finally {
+      busy = false;
+      submit.disabled = false;
+    }
+  });
 })(window, document);
   </script>
 </body>
