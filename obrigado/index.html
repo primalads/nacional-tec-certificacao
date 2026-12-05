@@ -7,45 +7,6 @@
   <title>Obrigado | Nacional Tec</title>
   <meta name="theme-color" content="#0f3f2d">
   <link rel="icon" href="../favicon.png" type="image/png">
-  <script>
-(function (window, document) {
-  const destination = 'https://painel-leads-comparacao.mktprimalads.workers.dev/r/7073a725778048aeb4b7010f363fc6ad';
-  const pixelLoadTimeoutMs = 3000;
-  const timeForContactMs = 1000;
-  let redirected = false;
-
-  function redirect() {
-    if (redirected) return;
-    redirected = true;
-    window.clearTimeout(redirectTimer);
-    window.location.replace(destination);
-  }
-
-  let redirectTimer = window.setTimeout(redirect, pixelLoadTimeoutMs);
-  const pixel = window.fbq = function () {
-    if (pixel.callMethod) pixel.callMethod.apply(pixel, arguments);
-    else pixel.queue.push(arguments);
-  };
-  window._fbq = pixel;
-  pixel.push = pixel;
-  pixel.loaded = true;
-  pixel.version = '2.0';
-  pixel.queue = [];
-  pixel('init', '2188940728384368');
-  pixel('track', 'Contact');
-
-  const script = document.createElement('script');
-  script.async = true;
-  script.addEventListener('load', function () {
-    if (redirected) return;
-    window.clearTimeout(redirectTimer);
-    redirectTimer = window.setTimeout(redirect, timeForContactMs);
-  }, { once: true });
-  script.addEventListener('error', redirect, { once: true });
-  script.src = 'https://connect.facebook.net/en_US/fbevents.js';
-  document.head.appendChild(script);
-})(window, document);
-</script>
   <style>
     :root {
   --ink:#16241e;
@@ -108,8 +69,23 @@
       line-height: 1.05;
       letter-spacing: -.045em;
     }
-    .confirmation a { color: var(--lime); }
-    p { max-width: 36ch; margin: 1rem 0 0; color: #e1eee6; line-height: 1.55; }
+    .whatsapp-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      max-width: 100%;
+      margin-top: 1.5rem;
+      padding: .8rem 1.15rem;
+      border-radius: 8px;
+      background: var(--lime);
+      color: var(--deep);
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+    }
+    .whatsapp-button:hover { background: #def5a6; }
+    .whatsapp-button:focus-visible { outline: 3px solid var(--card); outline-offset: 4px; }
   </style>
 </head>
 <body>
@@ -122,9 +98,31 @@
   <main>
     <section class="confirmation" aria-labelledby="confirmation-title">
       <h1 id="confirmation-title">Obrigado pelo contato!</h1>
-      <p>Estamos encaminhando você para o atendimento.</p>
-      <noscript><p><a href="https://painel-leads-comparacao.mktprimalads.workers.dev/r/7073a725778048aeb4b7010f363fc6ad">Continuar para o atendimento</a></p></noscript>
+      <a class="whatsapp-button" id="whatsapp-button" href="https://painel-leads-comparacao.mktprimalads.workers.dev/r/7073a725778048aeb4b7010f363fc6ad" target="_blank" rel="noopener">Falar agora no WhatsApp</a>
     </section>
   </main>
+  <script>
+(function (window, document) {
+  const pixel = window.fbq = function () {
+    if (pixel.callMethod) pixel.callMethod.apply(pixel, arguments);
+    else pixel.queue.push(arguments);
+  };
+  window._fbq = pixel;
+  pixel.push = pixel;
+  pixel.loaded = true;
+  pixel.version = '2.0';
+  pixel.queue = [];
+  pixel('init', '2188940728384368');
+
+  document.getElementById('whatsapp-button').addEventListener('click', function () {
+    pixel('track', 'Contact');
+  });
+
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+  document.head.appendChild(script);
+})(window, document);
+  </script>
 </body>
 </html>
