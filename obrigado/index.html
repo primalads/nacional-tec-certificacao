@@ -294,6 +294,12 @@
       const data = await response.json();
       if (!response.ok || !validReceipt(data)) {
         if (tab && !tab.closed) tab.close();
+        if (data.codigo === 'telefone_duplicado') {
+          requestKey = '';
+          remember('request', '');
+          status.textContent = 'Já recebemos seu contato! Nossa equipe já está cuidando do seu atendimento.';
+          return;
+        }
         status.textContent = data.codigo === 'chave_em_uso'
           ? 'Use os mesmos dados do primeiro envio para recuperar seu cadastro.'
           : data.codigo === 'dados_invalidos' ? 'Confira seu nome e telefone e tente novamente.'
