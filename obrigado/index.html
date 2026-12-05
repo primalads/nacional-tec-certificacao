@@ -25,6 +25,10 @@
 }
     *, *::before, *::after { box-sizing: border-box; }
     body {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      min-height: 100vh;
+      min-height: 100svh;
       margin: 0;
       background: var(--paper);
       color: var(--ink);
@@ -52,12 +56,17 @@
     main {
       display: grid;
       place-items: center;
-      min-height: calc(100svh - 67px);
-      padding: clamp(1.25rem, 5vw, 3rem);
+      min-width: 0;
+      padding: clamp(1rem, 5vw, 3rem);
     }
     .confirmation {
-      width: min(100%, 38rem);
-      padding: clamp(1.75rem, 6vw, 3.5rem);
+      display: grid;
+      justify-items: center;
+      gap: 1.5rem;
+      width: min(100%, 36rem);
+      min-width: 0;
+      padding: clamp(1.5rem, 6vw, 3.25rem);
+      text-align: center;
       border-top: 6px solid var(--lime);
       border-radius: var(--radius);
       background: var(--deep);
@@ -65,27 +74,33 @@
     }
     h1 {
       margin: 0;
-      font-size: clamp(2.15rem, 7vw, 3.6rem);
-      line-height: 1.05;
-      letter-spacing: -.045em;
+      font-size: clamp(1.65rem, 5vw, 2.45rem);
+      line-height: 1.15;
+      letter-spacing: -.035em;
+      text-wrap: balance;
     }
     .whatsapp-button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 48px;
-      max-width: 100%;
-      margin-top: 1.5rem;
-      padding: .8rem 1.15rem;
+      width: min(100%, 24rem);
+      min-height: 62px;
+      padding: .95rem 1.15rem;
       border-radius: 8px;
       background: var(--lime);
       color: var(--deep);
-      font-weight: 700;
+      font-size: clamp(1.125rem, 3vw, 1.3rem);
+      font-weight: 750;
+      line-height: 1.25;
       text-align: center;
       text-decoration: none;
     }
     .whatsapp-button:hover { background: #def5a6; }
     .whatsapp-button:focus-visible { outline: 3px solid var(--card); outline-offset: 4px; }
+    @media (max-width: 480px) {
+      .confirmation { gap: 1.2rem; padding: 1.65rem 1.15rem; }
+      .whatsapp-button { width: 100%; padding-inline: .65rem; }
+    }
   </style>
 </head>
 <body>
