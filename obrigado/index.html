@@ -145,9 +145,13 @@
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </fieldset>
       </form>
+      <section id="pending-step" role="status" hidden>
+        <h1>Obrigado por se cadastrar!</h1>
+        <p>Estamos preparando seu atendimento. O WhatsApp vai abrir automaticamente.</p>
+      </section>
       <section id="saved-step" aria-labelledby="confirmation-title" hidden>
-        <h1 id="confirmation-title" tabindex="-1">Cadastro recebido!</h1>
-        <p>Se o WhatsApp não abrir, use o botão abaixo para falar com o mesmo consultor.</p>
+        <h1 id="confirmation-title" tabindex="-1">Obrigado por se cadastrar!</h1>
+        <p id="whatsapp-confirmation">Seu cadastro foi recebido.</p>
         <a class="whatsapp-button" id="whatsapp-button" target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a>
       </section>
       <noscript><p>Ative o JavaScript para responder às perguntas.</p></noscript>
@@ -161,7 +165,9 @@
   const school = document.getElementById('education-step');
   const experience = document.getElementById('experience-step');
   const contact = document.getElementById('contact-step');
+  const pending = document.getElementById('pending-step');
   const saved = document.getElementById('saved-step');
+  const confirmation = document.getElementById('whatsapp-confirmation');
   const ended = document.getElementById('qualification-ended');
   const status = document.getElementById('form-status');
   const submit = contact.querySelector('button');
@@ -214,7 +220,12 @@
   function showReceipt(data) {
     receipt = data;
     form.hidden = true;
+    pending.hidden = true;
     saved.hidden = false;
+    const consultant = typeof receipt.consultor === 'string' ? receipt.consultor.trim() : '';
+    confirmation.textContent = consultant
+      ? 'Seu atendimento é com ' + consultant + '. Se o WhatsApp não abrir, use o botão abaixo.'
+      : 'Se o WhatsApp não abrir, use o botão abaixo para falar com seu consultor.';
     whatsapp.href = receipt.whatsapp;
     saved.querySelector('h1').focus();
   }
@@ -274,14 +285,25 @@
     remember('request', requestKey);
     busy = true;
     submit.disabled = true;
-    status.textContent = 'Salvando seu cadastro…';
+    status.textContent = '';
+    form.hidden = true;
+    pending.hidden = false;
     let tab;
     try {
       tab = window.open('', '_blank');
       if (tab) {
         tab.opener = null;
         tab.document.title = 'Nacional Tec';
-        tab.document.body.textContent = 'Aguarde enquanto salvamos seu cadastro.';
+        tab.document.documentElement.lang = 'pt-BR';
+        const viewport = tab.document.createElement('meta');
+        viewport.name = 'viewport';
+        viewport.content = 'width=device-width, initial-scale=1';
+        tab.document.head.appendChild(viewport);
+        tab.document.body.style.cssText = 'margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:20px;box-sizing:border-box;background:#0f3f2d;font:1rem system-ui;color:#16241e';
+        const notice = tab.document.createElement('main');
+        notice.style.cssText = 'width:100%;max-width:34rem;box-sizing:border-box;padding:clamp(24px,6vw,44px);border-top:5px solid #c9ed77;border-radius:18px;background:#f4f6f1;text-align:center';
+        notice.innerHTML = '<h1 style="font-size:clamp(1.5rem,6vw,2rem);margin:0 0 .75rem;color:#0f3f2d">Obrigado por se cadastrar!</h1><p style="line-height:1.5;margin:0">Estamos preparando seu atendimento. O WhatsApp vai abrir automaticamente.</p>';
+        tab.document.body.appendChild(notice);
       }
     } catch {}
 
@@ -322,6 +344,8 @@
       if (tab && !tab.closed) tab.close();
       status.textContent = 'Ainda não foi possível confirmar o cadastro. Tente novamente com os mesmos dados.';
     } finally {
+      pending.hidden = true;
+      if (!receipt) form.hidden = false;
       busy = false;
       submit.disabled = false;
     }
