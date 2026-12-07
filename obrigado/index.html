@@ -175,6 +175,7 @@
   const nameField = form.elements.nome;
   const phoneField = form.elements.telefone;
   const endpoint = 'https://painel-leads-comparacao.mktprimalads.workers.dev/api/nacional/cadastro';
+  const enteredAt = Date.now();
 
   const pixel = window.fbq = function () {
     if (pixel.callMethod) pixel.callMethod.apply(pixel, arguments);
@@ -265,6 +266,18 @@
     return digits.length === 10 || digits.length === 11 ? '55' + digits : digits;
   }
 
+  function metaAttribution() {
+    if (navigator.globalPrivacyControl === true) return { meta_consent: false };
+    const cookie = key => document.cookie.split(';').map(part => part.trim())
+      .find(part => part.startsWith(key + '='))?.slice(key.length + 1) || '';
+    return {
+      fbc: cookie('_fbc').slice(0, 550),
+      fbp: cookie('_fbp').slice(0, 80),
+      fbclid: (new URLSearchParams(window.location.search).get('fbclid') || '').slice(0, 512),
+      fbclid_ts: String(enteredAt)
+    };
+  }
+
   form.addEventListener('submit', async function (event) {
     event.preventDefault();
     if (!qualified || busy || receipt) return;
@@ -310,7 +323,8 @@
     try {
       const response = await fetch(endpoint, {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'omit',
-        body: JSON.stringify({ chave: requestKey, nome, telefone, ensino: 'sim', experiencia: 'mais_de_2_anos' }),
+        body: JSON.stringify({ chave: requestKey, nome, telefone, ensino: 'sim', experiencia: 'mais_de_2_anos',
+          ...metaAttribution() }),
         signal: AbortSignal.timeout(22000)
       });
       const data = await response.json();
@@ -330,7 +344,6 @@
       }
       remember('receipt', JSON.stringify(data));
       showReceipt(data);
-      trackOnce('Lead', data.eventId);
 
       if (tab && !tab.closed) {
         try {
