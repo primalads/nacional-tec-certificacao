@@ -142,17 +142,17 @@
             <label>Telefone com WhatsApp<input name="telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(31) 99999-9999" maxlength="28" required></label>
           </div>
           <button class="whatsapp-button" type="submit">Enviar e falar no WhatsApp</button>
-          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <p class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1"></p>
         </fieldset>
       </form>
       <section id="pending-step" role="status" hidden>
-        <h1>Obrigado por se cadastrar!</h1>
-        <p>Estamos preparando seu atendimento. O WhatsApp vai abrir automaticamente.</p>
+        <h1>Enviando seu cadastro…</h1>
+        <p>Aguarde nesta página enquanto confirmamos seus dados.</p>
       </section>
       <section id="saved-step" aria-labelledby="confirmation-title" hidden>
         <h1 id="confirmation-title" tabindex="-1">Obrigado por se cadastrar!</h1>
         <p id="whatsapp-confirmation">Seu cadastro foi recebido.</p>
-        <a class="whatsapp-button" id="whatsapp-button" target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a>
+        <a class="whatsapp-button" id="whatsapp-button" rel="noreferrer">Abrir WhatsApp</a>
       </section>
       <noscript><p>Ative o JavaScript para responder às perguntas.</p></noscript>
     </section>
@@ -301,25 +301,6 @@
     status.textContent = '';
     form.hidden = true;
     pending.hidden = false;
-    let tab;
-    try {
-      tab = window.open('', '_blank');
-      if (tab) {
-        tab.opener = null;
-        tab.document.title = 'Nacional Tec';
-        tab.document.documentElement.lang = 'pt-BR';
-        const viewport = tab.document.createElement('meta');
-        viewport.name = 'viewport';
-        viewport.content = 'width=device-width, initial-scale=1';
-        tab.document.head.appendChild(viewport);
-        tab.document.body.style.cssText = 'margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:20px;box-sizing:border-box;background:#0f3f2d;font:1rem system-ui;color:#16241e';
-        const notice = tab.document.createElement('main');
-        notice.style.cssText = 'width:100%;max-width:34rem;box-sizing:border-box;padding:clamp(24px,6vw,44px);border-top:5px solid #c9ed77;border-radius:18px;background:#f4f6f1;text-align:center';
-        notice.innerHTML = '<h1 style="font-size:clamp(1.5rem,6vw,2rem);margin:0 0 .75rem;color:#0f3f2d">Obrigado por se cadastrar!</h1><p style="line-height:1.5;margin:0">Estamos preparando seu atendimento. O WhatsApp vai abrir automaticamente.</p>';
-        tab.document.body.appendChild(notice);
-      }
-    } catch {}
-
     try {
       const response = await fetch(endpoint, {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'omit',
@@ -329,36 +310,38 @@
       });
       const data = await response.json();
       if (!response.ok || !validReceipt(data)) {
-        if (tab && !tab.closed) tab.close();
-        if (data.codigo === 'telefone_duplicado') {
+        if (['telefone_duplicado', 'cadastro_excluido'].includes(data?.codigo)) {
           requestKey = '';
           remember('request', '');
-          status.textContent = 'Já recebemos seu contato! Nossa equipe já está cuidando do seu atendimento.';
+          status.textContent = data.codigo === 'telefone_duplicado'
+            ? 'Este número já tem um cadastro. Nossa equipe já recebeu seu contato.'
+            : 'Este cadastro foi encerrado. Envie o formulário novamente para iniciar outro atendimento.';
           return;
         }
-        status.textContent = data.codigo === 'chave_em_uso'
+        status.textContent = data?.codigo === 'chave_em_uso'
           ? 'Use os mesmos dados do primeiro envio para recuperar seu cadastro.'
-          : data.codigo === 'dados_invalidos' ? 'Confira seu nome e telefone e tente novamente.'
+          : data?.codigo === 'dados_invalidos' ? 'Confira seu nome e telefone e tente novamente.'
+          : data?.codigo === 'equipe_indisponivel' ? 'A equipe está indisponível no momento. Tente novamente em instantes.'
           : 'Ainda não foi possível confirmar o cadastro. Tente novamente com os mesmos dados.';
         return;
       }
       remember('receipt', JSON.stringify(data));
       showReceipt(data);
 
-      if (tab && !tab.closed) {
-        try {
-          tab.location.replace(data.whatsapp);
-          trackOnce('Contact', data.eventId);
-        } catch {
-          tab.close();
-        }
+      trackOnce('Contact', data.eventId);
+      try {
+        window.location.assign(data.whatsapp);
+      } catch {
+        whatsapp.focus();
       }
     } catch {
-      if (tab && !tab.closed) tab.close();
       status.textContent = 'Ainda não foi possível confirmar o cadastro. Tente novamente com os mesmos dados.';
     } finally {
       pending.hidden = true;
-      if (!receipt) form.hidden = false;
+      if (!receipt) {
+        form.hidden = false;
+        if (status.textContent) status.focus();
+      }
       busy = false;
       submit.disabled = false;
     }
