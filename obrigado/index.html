@@ -268,7 +268,9 @@
 
   function metaAttribution() {
     if (navigator.globalPrivacyControl === true) return { meta_consent: false };
-    const cookie = key => document.cookie.split(';').map(part => part.trim())
+    let cookies = '';
+    try { cookies = document.cookie; } catch {}
+    const cookie = key => cookies.split(';').map(part => part.trim())
       .find(part => part.startsWith(key + '='))?.slice(key.length + 1) || '';
     return {
       fbc: cookie('_fbc').slice(0, 550),
@@ -301,12 +303,14 @@
     status.textContent = '';
     form.hidden = true;
     pending.hidden = false;
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+    const timeout = controller && window.setTimeout(() => controller.abort(), 30000);
     try {
       const response = await fetch(endpoint, {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'omit',
         body: JSON.stringify({ chave: requestKey, nome, telefone, ensino: 'sim', experiencia: 'mais_de_2_anos',
           ...metaAttribution() }),
-        signal: AbortSignal.timeout(22000)
+        signal: controller?.signal
       });
       const data = await response.json();
       if (!response.ok || !validReceipt(data)) {
@@ -337,6 +341,7 @@
     } catch {
       status.textContent = 'Ainda não foi possível confirmar o cadastro. Tente novamente com os mesmos dados.';
     } finally {
+      if (timeout) window.clearTimeout(timeout);
       pending.hidden = true;
       if (!receipt) {
         form.hidden = false;
