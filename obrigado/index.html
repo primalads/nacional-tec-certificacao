@@ -232,7 +232,7 @@
   }
 
   whatsapp.addEventListener('click', function () {
-    if (receipt) trackOnce('Contact', receipt.eventId);
+    if (receipt) trackOnce('Lead', receipt.eventId);
   });
 
   try {
@@ -332,7 +332,7 @@
       remember('receipt', JSON.stringify(data));
       showReceipt(data);
 
-      trackOnce('Contact', data.eventId);
+      trackOnce('Lead', data.eventId);
       try {
         window.location.assign(data.whatsapp);
       } catch {
