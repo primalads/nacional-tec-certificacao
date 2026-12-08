@@ -69,7 +69,6 @@
       letter-spacing: -.035em;
       text-wrap: balance;
     }
-    .requirement { margin: -.65rem 0 1.15rem; font-size: .9rem; color: #40594c; }
     .contact-fields { display: grid; gap: .85rem; margin-bottom: 1rem; text-align: left; }
     .contact-fields label { display: grid; gap: .3rem; font-weight: 650; }
     .contact-fields input {
@@ -80,8 +79,7 @@
     .form-status:empty { display: none; }
     .whatsapp-button { border: 0; }
     .whatsapp-button:disabled { opacity: .65; cursor: wait; }
-    .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
-    .choice, .whatsapp-button {
+    .whatsapp-button {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -95,8 +93,6 @@
       text-decoration: none;
       cursor: pointer;
     }
-    .choice { border: 1px solid var(--line); background: #fff; color: var(--deep); }
-    .choice:hover { border-color: var(--deep); background: #edf4ef; }
     .whatsapp-button {
       width: 100%;
       min-height: 62px;
@@ -106,9 +102,6 @@
     }
     .whatsapp-button:hover { background: #d5f294; }
     :focus-visible { outline: 3px solid #1b6647; outline-offset: 4px; }
-    .ended { margin: 0; color: white; text-align: center; font-weight: 600; }
-    .ended:focus-visible { outline-color: var(--lime); }
-    @media (max-width: 340px) { .choices { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
 <body>
@@ -118,30 +111,14 @@
         <img src="../marca-nacional-tec.webp" width="44" height="44" alt="">
         <span class="brand-name">Nacional Tec</span>
       </div>
-      <form id="qualification-form" aria-label="Perguntas de pré-avaliação">
-        <fieldset id="education-step">
-          <legend tabindex="-1" aria-describedby="education-note">Você já concluiu o Ensino Médio?</legend>
-          <p class="requirement" id="education-note">(2º Grau, é indispensável isso para conseguir o Diploma)</p>
-          <div class="choices">
-            <button class="choice" type="button" data-next="experience">Sim</button>
-            <button class="choice" type="button" data-next="end">Ainda não</button>
-          </div>
-        </fieldset>
-        <fieldset id="experience-step" hidden>
-          <legend tabindex="-1" aria-describedby="experience-note">Há quanto tempo você tem experiência na área?</legend>
-          <p class="requirement" id="experience-note">(É indispensável isso para conseguir o Diploma)</p>
-          <div class="choices">
-            <button class="choice" type="button" data-next="contact">Mais de 2 anos</button>
-            <button class="choice" type="button" data-next="end">Menos de 2 anos</button>
-          </div>
-        </fieldset>
-        <fieldset id="contact-step" aria-labelledby="contact-title" hidden disabled>
+      <form id="qualification-form" aria-label="Formulário de cadastro">
+        <fieldset id="contact-step" aria-labelledby="contact-title">
           <legend id="contact-title" tabindex="-1">Preencha seus dados</legend>
           <div class="contact-fields">
             <label>Nome completo<input name="nome" autocomplete="name" maxlength="100" required></label>
             <label>Telefone com WhatsApp<input name="telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(31) 99999-9999" maxlength="28" required></label>
           </div>
-          <button class="whatsapp-button" type="submit">Enviar e falar no WhatsApp</button>
+          <button class="whatsapp-button" type="submit">Enviar</button>
           <p class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1"></p>
         </fieldset>
       </form>
@@ -154,21 +131,16 @@
         <p id="whatsapp-confirmation">Seu cadastro foi recebido.</p>
         <a class="whatsapp-button" id="whatsapp-button" rel="noreferrer">Abrir WhatsApp</a>
       </section>
-      <noscript><p>Ative o JavaScript para responder às perguntas.</p></noscript>
+      <noscript><p>Ative o JavaScript para enviar seu cadastro.</p></noscript>
     </section>
-    <p class="ended" id="qualification-ended" tabindex="-1" hidden>Obrigado pelo interesse.</p>
   </main>
   <script>
 (function (window, document) {
-  const card = document.getElementById('qualification-card');
   const form = document.getElementById('qualification-form');
-  const school = document.getElementById('education-step');
-  const experience = document.getElementById('experience-step');
   const contact = document.getElementById('contact-step');
   const pending = document.getElementById('pending-step');
   const saved = document.getElementById('saved-step');
   const confirmation = document.getElementById('whatsapp-confirmation');
-  const ended = document.getElementById('qualification-ended');
   const status = document.getElementById('form-status');
   const submit = contact.querySelector('button');
   const whatsapp = document.getElementById('whatsapp-button');
@@ -201,7 +173,6 @@
   }
 
   let busy = false;
-  let qualified = false;
   let requestKey = read('request') || '';
   let receipt;
   const tracked = new Set();
@@ -240,27 +211,6 @@
     if (validReceipt(previous)) showReceipt(previous);
   } catch {}
 
-  form.addEventListener('click', function (event) {
-    const choice = event.target.closest('button[data-next]');
-    if (!choice || choice.closest('fieldset').hidden || form.hidden) return;
-    if (choice.dataset.next === 'experience') {
-      school.hidden = true;
-      experience.hidden = false;
-      experience.querySelector('legend').focus();
-    } else if (choice.dataset.next === 'contact') {
-      qualified = true;
-      experience.hidden = true;
-      contact.disabled = false;
-      contact.hidden = false;
-      contact.querySelector('legend').focus();
-    } else {
-      card.hidden = true;
-      form.hidden = true;
-      ended.hidden = false;
-      ended.focus();
-    }
-  });
-
   function normalizedPhone(input) {
     const digits = input.replace(/\D/g, '');
     return digits.length === 10 || digits.length === 11 ? '55' + digits : digits;
@@ -282,7 +232,7 @@
 
   form.addEventListener('submit', async function (event) {
     event.preventDefault();
-    if (!qualified || busy || receipt) return;
+    if (busy || receipt) return;
     const nome = nameField.value.normalize('NFC').replace(/\s+/g, ' ').trim();
     const telefone = normalizedPhone(phoneField.value);
     if (nome.length < 2 || !/^[\p{L}\p{M}][\p{L}\p{M} .’'-]*$/u.test(nome)) {
@@ -308,7 +258,7 @@
     try {
       const response = await fetch(endpoint, {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'omit',
-        body: JSON.stringify({ chave: requestKey, nome, telefone, ensino: 'sim', experiencia: 'mais_de_2_anos',
+        body: JSON.stringify({ chave: requestKey, nome, telefone,
           ...metaAttribution() }),
         signal: controller?.signal
       });
